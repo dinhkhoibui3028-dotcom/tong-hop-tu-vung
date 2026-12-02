@@ -1,0 +1,6807 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Từ Điển Tra Cứu - Tổng Hợp Từ Vựng</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --surface-color: #ffffff;
+      --surface-hover: #f8fafc;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #f97316;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0b1120;
+      --surface-color: #1e293b;
+      --surface-hover: #263348;
+      --primary: #3b82f6;
+      --primary-dark: #60a5fa;
+      --primary-light: rgba(59, 130, 246, 0.15);
+      --accent: #fb923c;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 3.5rem;
+      position: relative;
+    }
+
+    [data-theme="dark"] header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 0.3rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Search & Filter Control Box */
+    .container {
+      max-width: 1140px;
+      margin: -2rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .search-panel {
+      background: var(--surface-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 320px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.8rem 2.75rem 0.8rem 2.75rem;
+      font-size: 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-color);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #searchInput:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      padding: 0.2rem 0.4rem;
+    }
+
+    .clear-btn:hover {
+      color: var(--text-main);
+    }
+
+    .select-control {
+      padding: 0.8rem 1rem;
+      font-size: 0.925rem;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-color);
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      font-weight: 500;
+    }
+
+    .select-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Filter Chips & Alphabet Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pos-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .alphabet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.85rem;
+    }
+
+    .alpha-btn {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 0.35rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .alpha-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .alpha-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .alpha-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Main Grid */
+    .dictionary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+      gap: 1rem;
+    }
+
+    .word-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .word-card.learned {
+      border-left: 4px solid #10b981;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .word-title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .word-no {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-color);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    .word-text {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .word-text:hover {
+      text-decoration: underline;
+    }
+
+    .pos-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      text-transform: lowercase;
+      letter-spacing: 0.02em;
+    }
+
+    .pos-noun { background: #dbeafe; color: #1e40af; }
+    .pos-adj { background: #fef3c7; color: #92400e; }
+    .pos-verb { background: #dcfce7; color: #166534; }
+    .pos-adv { background: #e0e7ff; color: #3730a3; }
+    .pos-idiom { background: #f3e8ff; color: #6b21a8; }
+    .pos-phrase { background: #ffe4e6; color: #9f1239; }
+    .pos-prep { background: #ccfbf1; color: #115e59; }
+    .pos-other { background: #f1f5f9; color: #475569; }
+
+    [data-theme="dark"] .pos-noun { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    [data-theme="dark"] .pos-adj { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    [data-theme="dark"] .pos-verb { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    [data-theme="dark"] .pos-adv { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+    [data-theme="dark"] .pos-idiom { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    [data-theme="dark"] .pos-phrase { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    [data-theme="dark"] .pos-prep { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+    [data-theme="dark"] .pos-other { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+
+    .card-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .icon-btn.bookmarked {
+      color: #f59e0b;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .icon-btn.learned-btn.active {
+      color: #10b981;
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .meaning-box {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .example-box {
+      background: var(--bg-color);
+      border-left: 3px solid var(--primary);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .example-text {
+      font-style: italic;
+    }
+
+    .speak-mini {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0.1rem 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .speak-mini:hover {
+      color: var(--primary);
+    }
+
+    mark {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Table View */
+    .table-wrapper {
+      background: var(--surface-color);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-color);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--surface-hover);
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.75rem;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .flashcard-container {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 540px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      position: relative;
+    }
+
+    .fc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .fc-close {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .fc-card {
+      background: var(--bg-color);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      min-height: 240px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 1.25rem;
+    }
+
+    .fc-card:hover {
+      border-color: var(--primary);
+    }
+
+    .fc-word {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .fc-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .fc-meaning {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .fc-example {
+      font-size: 0.98rem;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      background: var(--surface-color);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      display: none;
+    }
+
+    .empty-state h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Word Detail Modal */
+    .detail-box {
+      text-align: left;
+    }
+
+    .detail-word {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .detail-section {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.4rem; }
+      .dictionary-grid { grid-template-columns: 1fr; }
+      .header-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">
+          <span class="brand-badge">Tổng hợp từ vựng</span>
+          <h1>Từ Điển Tra Cứu Từ Vựng</h1>
+        </div>
+        <p class="subtitle">Hệ thống tra cứu đầy đủ 770 từ vựng tiếng Anh, từ loại, nghĩa tiếng Việt và câu ví dụ kèm phát âm.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-header" id="openFlashcardBtn" title="Luyện tập thẻ ghi nhớ">🗂️ Flashcards</button>
+        <button class="btn-header" id="toggleViewBtn" title="Chuyển chế độ hiển thị">📋 Dạng Bảng</button>
+        <button class="btn-header" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối">🌙 Giao diện tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Nhập từ tiếng Anh, nghĩa tiếng Việt hoặc từ khóa trong ví dụ..."
+            autocomplete="off"
+          />
+          <button class="clear-btn" id="clearSearchBtn" title="Xóa tìm kiếm">✕</button>
+        </div>
+
+        <select id="statusFilter" class="select-control" title="Lọc theo trạng thái học">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="bookmarked">⭐ Đã lưu (Yêu thích)</option>
+          <option value="learned">✅ Đã thuộc</option>
+          <option value="unlearned">📖 Chưa thuộc</option>
+        </select>
+
+        <select id="sortSelect" class="select-control" title="Sắp xếp danh sách">
+          <option value="no-asc">Thứ tự gốc (1 → 770)</option>
+          <option value="alpha-asc">Từ vựng (A → Z)</option>
+          <option value="alpha-desc">Từ vựng (Z → A)</option>
+        </select>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pos-chips" id="posChips">
+          <button class="chip active" data-pos="all">Tất cả (770)</button>
+          <button class="chip" data-pos="noun">noun</button>
+          <button class="chip" data-pos="verb">verb</button>
+          <button class="chip" data-pos="adj">adj</button>
+          <button class="chip" data-pos="adv">adv</button>
+          <button class="chip" data-pos="phrase">phrase</button>
+          <button class="chip" data-pos="idiom">idiom</button>
+          <button class="chip" data-pos="prep">prep</button>
+        </div>
+        <div class="stats-bar">
+          <span id="resultCount">Hiển thị 770 / 770 từ</span>
+          <span id="progressCount">Đã thuộc: 0/770</span>
+        </div>
+      </div>
+
+      <div class="alphabet-bar" id="alphabetBar"></div>
+    </section>
+
+    <!-- Card View -->
+    <section class="dictionary-grid" id="cardGrid"></section>
+
+    <!-- Table View -->
+    <section class="table-wrapper" id="tableWrapper">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 65px;">STT</th>
+            <th style="width: 210px;">Từ vựng</th>
+            <th style="width: 100px;">Từ loại</th>
+            <th style="width: 240px;">Nghĩa tiếng Việt</th>
+            <th>Câu ví dụ</th>
+            <th style="width: 105px;">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Pagination -->
+    <nav class="pagination-bar" id="paginationBar"></nav>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <h3>Không tìm thấy từ vựng phù hợp</h3>
+      <p>Hãy thử tìm với từ khóa khác hoặc đặt lại bộ lọc.</p>
+      <button class="btn-primary" style="margin-top: 1rem;" id="resetAllBtn">Đặt lại bộ lọc</button>
+    </div>
+  </main>
+
+  <!-- Flashcard Modal -->
+  <div class="modal-overlay" id="flashcardModal">
+    <div class="flashcard-container">
+      <div class="fc-header">
+        <span id="fcCounter">Thẻ 1 / 770</span>
+        <span>Chế độ luyện tập Flashcard</span>
+        <button class="fc-close" id="closeFlashcardBtn">✕</button>
+      </div>
+      <div class="fc-card" id="fcCard">
+        <div id="fcFront">
+          <span class="pos-badge pos-noun" id="fcPos">noun</span>
+          <div class="fc-word" id="fcWord">Flat</div>
+          <button class="btn-secondary" id="fcSpeakBtn" style="margin-top: 0.5rem;">🔊 Nghe phát âm</button>
+          <div class="fc-hint">Nhấn vào thẻ (hoặc phím Space) để lật xem nghĩa & ví dụ</div>
+        </div>
+        <div id="fcBack" style="display: none;">
+          <div class="fc-meaning" id="fcMeaning">Căn hộ</div>
+          <div class="fc-example" id="fcExample">"They left their small flat for an old castle tower."</div>
+          <div class="fc-hint">Nhấn vào thẻ để quay lại mặt trước</div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn-secondary" id="fcPrevBtn">⬅️ Trước</button>
+        <button class="btn-secondary" id="fcShuffleBtn">🔀 Trộn thẻ</button>
+        <button class="btn-primary" id="fcNextBtn">Tiếp theo ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="flashcard-container detail-box">
+      <div class="fc-header">
+        <span id="detailNo">#1</span>
+        <span>Chi tiết mục từ</span>
+        <button class="fc-close" id="closeDetailBtn">✕</button>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span class="detail-word" id="detailWord">Flat</span>
+        <span class="pos-badge" id="detailPos">noun</span>
+        <button class="icon-btn" id="detailSpeakWord" title="Phát âm từ">🔊</button>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Nghĩa tiếng Việt</div>
+        <div style="font-size: 1.2rem; font-weight: 700;" id="detailMeaning">Căn hộ</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Câu ví dụ</div>
+        <div class="example-box" style="margin-top: 0.4rem;">
+          <span class="example-text" id="detailExample">They left their small flat for an old castle tower.</span>
+          <button class="speak-mini" id="detailSpeakExample" title="Đọc câu ví dụ">🔊</button>
+        </div>
+      </div>
+      <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem; justify-content: flex-end;">
+        <button class="btn-secondary" id="detailBookmarkBtn">⭐ Lưu từ</button>
+        <button class="btn-primary" id="detailLearnedBtn">✅ Đánh dấu đã thuộc</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VOCAB_DATA = [
+  {
+    "no": 1,
+    "word": "Flat",
+    "pos": "noun",
+    "example": "They left their small flat for an old castle tower.",
+    "meaning": "Căn hộ"
+  },
+  {
+    "no": 2,
+    "word": "Architectural",
+    "pos": "adj",
+    "example": "He won three architectural prizes for his work.",
+    "meaning": "Thuộc về kiến trúc"
+  },
+  {
+    "no": 3,
+    "word": "Separated",
+    "pos": "adj",
+    "example": "You feel separated from the world up here.",
+    "meaning": "Tách biệt, cách biệt"
+  },
+  {
+    "no": 4,
+    "word": "Awful",
+    "pos": "adj",
+    "example": "We were a bit worried because the building looked awful.",
+    "meaning": "Tồi tệ, kinh khủng"
+  },
+  {
+    "no": 5,
+    "word": "Ladder",
+    "pos": "noun",
+    "example": "Yesterday I climbed a four-metre ladder to clean the windows.",
+    "meaning": "Cái thang"
+  },
+  {
+    "no": 6,
+    "word": "Retrace",
+    "pos": "verb",
+    "example": "I'd love to retrace our steps when I'm older.",
+    "meaning": "Đi lại (con đường cũ), lần theo dấu cũ"
+  },
+  {
+    "no": 7,
+    "word": "Canyon",
+    "pos": "noun",
+    "example": "Zion National Park has deep canyons and huge red cliffs.",
+    "meaning": "Hẻm núi sâu"
+  },
+  {
+    "no": 8,
+    "word": "Exhilarating",
+    "pos": "adj",
+    "example": "Rock-climbing is the most exhilarating activity on offer.",
+    "meaning": "Đầy phấn khích, sảng khoái"
+  },
+  {
+    "no": 9,
+    "word": "Thrillseeker",
+    "pos": "noun",
+    "example": "If you're a thrillseeker, you'll adore the adrenaline rush!",
+    "meaning": "Người ưa mạo hiểm, thích cảm giác mạnh"
+  },
+  {
+    "no": 10,
+    "word": "Acrobat",
+    "pos": "noun",
+    "example": "Acrobats perform around the clock at Hotel Circus-Circus.",
+    "meaning": "Nghệ sĩ nhào lộn"
+  },
+  {
+    "no": 11,
+    "word": "Trapeze artist",
+    "pos": "noun",
+    "example": "Trapeze artists swing high above the audience.",
+    "meaning": "Nghệ sĩ đu bay trên không"
+  },
+  {
+    "no": 12,
+    "word": "Around the clock",
+    "pos": "idiom",
+    "example": "The performers entertain guests around the clock.",
+    "meaning": "Suốt ngày đêm, 24/24"
+  },
+  {
+    "no": 13,
+    "word": "White-water rafting",
+    "pos": "noun",
+    "example": "White-water rafting is a must for anyone who enjoys getting wet!",
+    "meaning": "Chèo thuyền vượt thác"
+  },
+  {
+    "no": 14,
+    "word": "White-knuckle ride",
+    "pos": "noun",
+    "example": "Shooting the rapids is a real white-knuckle ride.",
+    "meaning": "Trò chơi/chuyến đi thót tim, đầy kịch tính"
+  },
+  {
+    "no": 15,
+    "word": "Provisions",
+    "pos": "noun",
+    "example": "You'll need to use bear boxes to store provisions.",
+    "meaning": "Lương thực, đồ dự trữ, nhu yếu phẩm"
+  },
+  {
+    "no": 16,
+    "word": "Appetite",
+    "pos": "noun",
+    "example": "Bears are curious and have huge appetites.",
+    "meaning": "Sự thèm ăn, sức ăn"
+  },
+  {
+    "no": 17,
+    "word": "Glacier",
+    "pos": "noun",
+    "example": "Yosemite Valley was carved out by an enormous glacier.",
+    "meaning": "Sông băng"
+  },
+  {
+    "no": 18,
+    "word": "Meadow",
+    "pos": "noun",
+    "example": "We'll take a hike through the largest sub-alpine meadow.",
+    "meaning": "Đồng cỏ"
+  },
+  {
+    "no": 19,
+    "word": "Itinerary",
+    "pos": "noun",
+    "example": "The price includes all gear listed in the itinerary.",
+    "meaning": "Lịch trình chuyến đi"
+  },
+  {
+    "no": 20,
+    "word": "Air fare",
+    "pos": "noun",
+    "example": "The air fare is not included in the tour price.",
+    "meaning": "Giá vé máy bay"
+  },
+  {
+    "no": 21,
+    "word": "Cybernetics",
+    "pos": "noun",
+    "example": "Cybernetics is the study of control processes in systems.",
+    "meaning": "Điều khiển học"
+  },
+  {
+    "no": 22,
+    "word": "Self-regulating",
+    "pos": "adj",
+    "example": "A thermostat is a simple example of a self-regulating machine.",
+    "meaning": "Tự điều chỉnh"
+  },
+  {
+    "no": 23,
+    "word": "Accomplish",
+    "pos": "verb",
+    "example": "Automatic regulation is accomplished by using feedback.",
+    "meaning": "Hoàn thành, đạt được"
+  },
+  {
+    "no": 24,
+    "word": "Procedure",
+    "pos": "noun",
+    "example": "The device can modify or correct production procedures.",
+    "meaning": "Quy trình, thủ tục"
+  },
+  {
+    "no": 25,
+    "word": "Thermostat",
+    "pos": "noun",
+    "example": "A thermostat reacts to continual feedback about outside temperature.",
+    "meaning": "Bộ điều nhiệt"
+  },
+  {
+    "no": 26,
+    "word": "Instantaneous",
+    "pos": "adj",
+    "example": "Computers can make instantaneous modifications during surgery.",
+    "meaning": "Tức thì, ngay lập tức"
+  },
+  {
+    "no": 27,
+    "word": "Invaluable",
+    "pos": "adj",
+    "example": "Automatic controls are invaluable in modern factories.",
+    "meaning": "Vô giá, cực kỳ hữu ích"
+  },
+  {
+    "no": 28,
+    "word": "Priority",
+    "pos": "noun",
+    "example": "Automation is essential when human safety is the top priority.",
+    "meaning": "Sự ưu tiên"
+  },
+  {
+    "no": 29,
+    "word": "Colonist",
+    "pos": "noun",
+    "example": "Education was of primary importance to the English colonists.",
+    "meaning": "Người dân thuộc địa"
+  },
+  {
+    "no": 30,
+    "word": "Compute",
+    "pos": "verb",
+    "example": "Most Americans learned to read and compute numbers.",
+    "meaning": "Tính toán"
+  },
+  {
+    "no": 31,
+    "word": "Primer",
+    "pos": "noun",
+    "example": "Religious books usually made good primers for children.",
+    "meaning": "Sách vỡ lòng, sách tập đọc"
+  },
+  {
+    "no": 32,
+    "word": "Mandate",
+    "pos": "verb",
+    "example": "The law was the first to mandate public education in America.",
+    "meaning": "Bắt buộc, ra lệnh"
+  },
+  {
+    "no": 33,
+    "word": "Clergy",
+    "pos": "noun",
+    "example": "Families in the South often relied on the clergy to conduct education.",
+    "meaning": "Giới tăng lữ, tu sĩ"
+  },
+  {
+    "no": 34,
+    "word": "At the outset",
+    "pos": "phrase",
+    "example": "At the outset, most elementary schools were only for boys.",
+    "meaning": "Ngay từ đầu, lúc ban đầu"
+  },
+  {
+    "no": 35,
+    "word": "Literacy rate",
+    "pos": "noun",
+    "example": "The literacy rate in America was equal to or higher than in Europe.",
+    "meaning": "Tỷ lệ biết đọc biết viết"
+  },
+  {
+    "no": 36,
+    "word": "Accomplishment",
+    "pos": "noun",
+    "example": "Mary takes our questions about their incredible accomplishment.",
+    "meaning": "Thành tựu, thành tích"
+  },
+  {
+    "no": 37,
+    "word": "On and off",
+    "pos": "phrase",
+    "example": "He spent 17 years on and off walking through Japan.",
+    "meaning": "Lúc có lúc không, không liên tục"
+  },
+  {
+    "no": 38,
+    "word": "Terrifying",
+    "pos": "adj",
+    "example": "We saw bears twice during the walk, which was terrifying!",
+    "meaning": "Đáng sợ, kinh hãi"
+  },
+  {
+    "no": 39,
+    "word": "Haunted",
+    "pos": "adj",
+    "example": "We stayed in a haunted guesthouse during our trip.",
+    "meaning": "Bị ma ám"
+  },
+  {
+    "no": 40,
+    "word": "Sidewalk",
+    "pos": "noun",
+    "example": "The traffic was scary because there weren't always sidewalks.",
+    "meaning": "Vỉa hè"
+  },
+  {
+    "no": 41,
+    "word": "Pedestrian",
+    "pos": "noun",
+    "example": "Drivers must watch out for pedestrians crossing the road.",
+    "meaning": "Người đi bộ"
+  },
+  {
+    "no": 42,
+    "word": "Greeting",
+    "pos": "noun",
+    "example": "He nodded his head in greeting.",
+    "meaning": "Chào hỏi"
+  },
+  {
+    "no": 43,
+    "word": "Bow",
+    "pos": "verb",
+    "example": "Some people bow.",
+    "meaning": "Cúi chào"
+  },
+  {
+    "no": 44,
+    "word": "Shake hand",
+    "pos": "verb",
+    "example": "They shake hands when they meet.",
+    "meaning": "Bắt tay"
+  },
+  {
+    "no": 45,
+    "word": "Formal/informal",
+    "pos": "adj",
+    "example": "They want to make a formal/informal handshake.",
+    "meaning": "Cái bắt tay trang trọng/thân mật"
+  },
+  {
+    "no": 46,
+    "word": "Hug",
+    "pos": "verb",
+    "example": "They hug each other.",
+    "meaning": "ôm"
+  },
+  {
+    "no": 47,
+    "word": "Custom",
+    "pos": "noun",
+    "example": "It's the custom to get married in white dress.",
+    "meaning": "Phong tục"
+  },
+  {
+    "no": 48,
+    "word": "A pocket",
+    "pos": "noun",
+    "example": "I put one hand in a pocket.",
+    "meaning": "Túi quần"
+  },
+  {
+    "no": 49,
+    "word": "Get acquainted",
+    "pos": "verb",
+    "example": "The meetings were a way to get acquainted with each other.",
+    "meaning": "Làm quen"
+  },
+  {
+    "no": 50,
+    "word": "Appropriate",
+    "pos": "adj",
+    "example": "Is this film appropriate for small children?",
+    "meaning": "thích hợp"
+  },
+  {
+    "no": 51,
+    "word": "Exchange",
+    "pos": "verb",
+    "example": "We exchange greetings before the meeting.",
+    "meaning": "Trao đổi"
+  },
+  {
+    "no": 52,
+    "word": "Topic",
+    "pos": "noun",
+    "example": "People think these topics are appropriate.",
+    "meaning": "Chủ đề"
+  },
+  {
+    "no": 53,
+    "word": "Familiar",
+    "pos": "adj",
+    "example": "You look familiar.",
+    "meaning": "Quen thuộc"
+  },
+  {
+    "no": 54,
+    "word": "Keep in touch",
+    "pos": "verb",
+    "example": "We should keep in touch.",
+    "meaning": "Giữ liên lạc"
+  },
+  {
+    "no": 55,
+    "word": "The conference",
+    "pos": "noun",
+    "example": "I will go to the conference next week.",
+    "meaning": "Hội nghị"
+  },
+  {
+    "no": 56,
+    "word": "Airport",
+    "pos": "noun",
+    "example": "We need to go to the airport now.",
+    "meaning": "Sân bay"
+  },
+  {
+    "no": 57,
+    "word": "Around",
+    "pos": "adv",
+    "example": "I could show you around.",
+    "meaning": "Dẫn đi xem xung quanh"
+  },
+  {
+    "no": 58,
+    "word": "Visitor",
+    "pos": "noun",
+    "example": "You have some visitors to see you.",
+    "meaning": "khách"
+  },
+  {
+    "no": 59,
+    "word": "Climb",
+    "pos": "verb",
+    "example": "He climbs to the top of the mountain.",
+    "meaning": "Leo, trèo"
+  },
+  {
+    "no": 60,
+    "word": "Go sightseeing",
+    "pos": "verb",
+    "example": "They go sightseeing and drink beer.",
+    "meaning": "Đi ngắm cảnh"
+  },
+  {
+    "no": 61,
+    "word": "Fantastic",
+    "pos": "adj",
+    "example": "It was fantastic.",
+    "meaning": "Tuyệt vời"
+  },
+  {
+    "no": 62,
+    "word": "Take picture",
+    "pos": "verb",
+    "example": "I want to take some pictures.",
+    "meaning": "Chụp hình"
+  },
+  {
+    "no": 63,
+    "word": "Gesture",
+    "pos": "noun",
+    "example": "She makes a rude gesture at the other driver.",
+    "meaning": "Cử chỉ"
+  },
+  {
+    "no": 64,
+    "word": "Lead to",
+    "pos": "verb",
+    "example": "Hand gestures lead to misunderstanding.",
+    "meaning": "Dẫn đến"
+  },
+  {
+    "no": 65,
+    "word": "Cause",
+    "pos": "verb",
+    "example": "Gestures can cause confusion.",
+    "meaning": "Gây ra"
+  },
+  {
+    "no": 66,
+    "word": "Non-verbal communication",
+    "pos": "noun",
+    "example": "You will focus on non-verbal communication.",
+    "meaning": "Giao tiếp phi ngôn ngữ"
+  },
+  {
+    "no": 67,
+    "word": "Prefer",
+    "pos": "verb",
+    "example": "I prefer ice-cream to milk tea.",
+    "meaning": "Thích hơn"
+  },
+  {
+    "no": 68,
+    "word": "Culture",
+    "pos": "noun",
+    "example": "I love the culture of Vietnam.",
+    "meaning": "Văn hóa"
+  },
+  {
+    "no": 69,
+    "word": "Fascinating",
+    "pos": "adj",
+    "example": "The safari was fascinating.",
+    "meaning": "Lôi cuốn, hấp dẫn"
+  },
+  {
+    "no": 70,
+    "word": "Thrilling",
+    "pos": "adj",
+    "example": "The trip was thrilling.",
+    "meaning": "Hồi hộp, rùng mình"
+  },
+  {
+    "no": 71,
+    "word": "Frightening",
+    "pos": "adj",
+    "example": "The trip was frightening.",
+    "meaning": "Đáng sợ, kinh khủng"
+  },
+  {
+    "no": 72,
+    "word": "Disgusting",
+    "pos": "adj",
+    "example": "The food was disgusting.",
+    "meaning": "Kinh tởm"
+  },
+  {
+    "no": 73,
+    "word": "Wish list",
+    "pos": "noun",
+    "example": "I have a wish list for Christmas",
+    "meaning": "Danh sách mong muốn"
+  },
+  {
+    "no": 74,
+    "word": "Blockbuster",
+    "pos": "noun",
+    "example": "End Game was the greatest blockbuster of this year.",
+    "meaning": "Phim bom tấn"
+  },
+  {
+    "no": 75,
+    "word": "Fall in love",
+    "pos": "verb",
+    "example": "They fall in love in Paris.",
+    "meaning": "Yêu, phải lòng"
+  },
+  {
+    "no": 76,
+    "word": "Disaster",
+    "pos": "noun",
+    "example": "I think this is a disaster movie.",
+    "meaning": "Thiên tai"
+  },
+  {
+    "no": 77,
+    "word": "Poor artist",
+    "pos": "noun",
+    "example": "He worked for 20 years but he was always a poor artist.",
+    "meaning": "Nghệ sĩ nghèo"
+  },
+  {
+    "no": 78,
+    "word": "Sink-sank-sunk",
+    "pos": "verb",
+    "example": "Wood does not sink in water.",
+    "meaning": "chìm"
+  },
+  {
+    "no": 79,
+    "word": "Magnificent",
+    "pos": "adj",
+    "example": "Titanic was a magnificent ship.",
+    "meaning": "Tráng lệ, vĩ đại"
+  },
+  {
+    "no": 80,
+    "word": "Epic",
+    "pos": "adj",
+    "example": "Titanic is an epic classic romance.",
+    "meaning": "Sử thi, hoành tráng"
+  },
+  {
+    "no": 81,
+    "word": "Classic",
+    "pos": "adj",
+    "example": "Titanic is an epic classic romance.",
+    "meaning": "Cổ điển, kinh điển"
+  },
+  {
+    "no": 82,
+    "word": "Romance",
+    "pos": "noun",
+    "example": "Titanic is an epic classic romance.",
+    "meaning": "Lãng mạn"
+  },
+  {
+    "no": 83,
+    "word": "Drama",
+    "pos": "noun",
+    "example": "She studied English and drama at college.",
+    "meaning": "Kịch, bi kịch"
+  },
+  {
+    "no": 84,
+    "word": "Thrilling action movie",
+    "pos": "noun",
+    "example": "This thrilling action movie will keep you sitting on the edge of your seat.",
+    "meaning": "Phim hành động gây cấn"
+  },
+  {
+    "no": 85,
+    "word": "On the edge of your seat",
+    "pos": "noun",
+    "example": "This thrilling action movie will keep you sitting on the edge of your seat.",
+    "meaning": "Đứng ngồi không yên, rất hào hứng"
+  },
+  {
+    "no": 86,
+    "word": "violent",
+    "pos": "adj",
+    "example": "The more violent scenes in the film were cut when it was shown on television.",
+    "meaning": "Bạo lực"
+  },
+  {
+    "no": 87,
+    "word": "Adaptation",
+    "pos": "noun",
+    "example": "Last year, he starred in the film adaptation of Bill Cronshaw's best-selling novel.",
+    "meaning": "Chuyển thể"
+  },
+  {
+    "no": 88,
+    "word": "Novel",
+    "pos": "noun",
+    "example": "Last year, he starred in the film adaptation of Bill Cronshaw's best-selling novel.",
+    "meaning": "Truyện, tiểu thuyết"
+  },
+  {
+    "no": 89,
+    "word": "Story",
+    "pos": "noun",
+    "example": "It is a wonderful story.",
+    "meaning": "Câu chuyện"
+  },
+  {
+    "no": 90,
+    "word": "Main character",
+    "pos": "noun",
+    "example": "Harry Potter is the main character of the novel.",
+    "meaning": "Nhân vật chính"
+  },
+  {
+    "no": 91,
+    "word": "Fictional",
+    "pos": "adj",
+    "example": "Harry Potter is a fictional novel.",
+    "meaning": "Viễn tưởng, hư cấu"
+  },
+  {
+    "no": 92,
+    "word": "Tragedy",
+    "pos": "adj",
+    "example": "His reckless driving was bound to end in tragedy.",
+    "meaning": "Bi kịch"
+  },
+  {
+    "no": 93,
+    "word": "In the mood for",
+    "pos": "phrase",
+    "example": "I am in the mood for some movies.",
+    "meaning": "Có tâm trạng cho"
+  },
+  {
+    "no": 94,
+    "word": "A bunch of",
+    "pos": "phrase",
+    "example": "They will give us a bunch (= a lot) of problems.",
+    "meaning": "1 chùm, nhiều"
+  },
+  {
+    "no": 95,
+    "word": "Frankly",
+    "pos": "adv",
+    "example": "She spoke very frankly about her experiences.",
+    "meaning": "Thẳng thắn"
+  },
+  {
+    "no": 96,
+    "word": "Bloody",
+    "pos": "adj",
+    "example": "It will be bloody.",
+    "meaning": "Đẫm máu, tàn bạo"
+  },
+  {
+    "no": 97,
+    "word": "Spectacular",
+    "pos": "noun",
+    "example": "There was a spectacular sunset last night.",
+    "meaning": "Ngoạn mục, hùng vĩ"
+  },
+  {
+    "no": 98,
+    "word": "Can’t stand",
+    "pos": "verb",
+    "example": "I can’t stand you anymore.",
+    "meaning": "Chịu đựng"
+  },
+  {
+    "no": 99,
+    "word": "Animated movie",
+    "pos": "noun",
+    "example": "I can’t stand animated movies.",
+    "meaning": "Phim hoạt hình"
+  },
+  {
+    "no": 100,
+    "word": "It’s my treat",
+    "pos": "phrase",
+    "example": "It’s my treat.",
+    "meaning": "Tôi khao"
+  },
+  {
+    "no": 101,
+    "word": "Career",
+    "pos": "noun",
+    "example": "I have followed her career all these years.",
+    "meaning": "Sự nghiệp"
+  },
+  {
+    "no": 102,
+    "word": "Except",
+    "pos": "prep",
+    "example": "The museum is open daily except Monday(s).",
+    "meaning": "Ngoại trừ"
+  },
+  {
+    "no": 103,
+    "word": "Theater",
+    "pos": "noun",
+    "example": "I am going to the theater.",
+    "meaning": "Nhà hát"
+  },
+  {
+    "no": 104,
+    "word": "Overslept",
+    "pos": "verb",
+    "example": "I overslept.",
+    "meaning": "Ngủ quên"
+  },
+  {
+    "no": 105,
+    "word": "Miss",
+    "pos": "verb",
+    "example": "I missed the bus.",
+    "meaning": "Trễ, bỏ lỡ"
+  },
+  {
+    "no": 106,
+    "word": "Parking space",
+    "pos": "noun",
+    "example": "I couldn’t find a parking space.",
+    "meaning": "Chỗ đậu xe"
+  },
+  {
+    "no": 107,
+    "word": "Get stuck",
+    "pos": "verb",
+    "example": "I get stuck in traffic.",
+    "meaning": "Mắc kẹt"
+  },
+  {
+    "no": 108,
+    "word": "Traffic",
+    "pos": "noun",
+    "example": "I got stuck in traffic.",
+    "meaning": "Giao thông"
+  },
+  {
+    "no": 109,
+    "word": "Horror",
+    "pos": "noun",
+    "example": "Tom watched in horror.",
+    "meaning": "Kinh dị, kinh hãi"
+  },
+  {
+    "no": 110,
+    "word": "Science-fiction",
+    "pos": "noun",
+    "example": "Science fiction stories often mention robots that can talk.",
+    "meaning": "Khoa học viễn tưởng"
+  },
+  {
+    "no": 111,
+    "word": "Comedy",
+    "pos": "noun",
+    "example": "I prefer to watch comedy movies.",
+    "meaning": "Hài"
+  },
+  {
+    "no": 112,
+    "word": "Documentary",
+    "pos": "noun",
+    "example": "I watched a documentary on the Civil War.",
+    "meaning": "Phim tài liệu"
+  },
+  {
+    "no": 113,
+    "word": "Musical film",
+    "pos": "noun",
+    "example": "The musical movie is a movie genre in which several songs sung by the characters.",
+    "meaning": "Nhạc kịch"
+  },
+  {
+    "no": 114,
+    "word": "Hilarious=very funny",
+    "pos": "adj",
+    "example": "I thought it was hilarious.",
+    "meaning": "Hài hước"
+  },
+  {
+    "no": 115,
+    "word": "Silly",
+    "pos": "adj",
+    "example": "You are so silly.",
+    "meaning": "Ngốc, ngớ ngẩn"
+  },
+  {
+    "no": 116,
+    "word": "Boring",
+    "pos": "adj",
+    "example": "Her job is so boring.",
+    "meaning": "Buồn chán"
+  },
+  {
+    "no": 117,
+    "word": "Weird",
+    "pos": "adj",
+    "example": "He has a weird hobby.",
+    "meaning": "Kỳ lạ"
+  },
+  {
+    "no": 118,
+    "word": "Unforgettable",
+    "pos": "adj",
+    "example": "Let’s make our memories unforgettable together.",
+    "meaning": "Không thể quên"
+  },
+  {
+    "no": 119,
+    "word": "Romantic",
+    "pos": "adj",
+    "example": "Have you watched the romantic movie on TV yet?",
+    "meaning": "Lãng mạn"
+  },
+  {
+    "no": 120,
+    "word": "Though-provoking",
+    "pos": "adj",
+    "example": "This is an entertaining yet thought-provoking film.",
+    "meaning": "Gợi lên suy nghĩ"
+  },
+  {
+    "no": 121,
+    "word": "The plot",
+    "pos": "noun",
+    "example": "The film had an exciting plot.",
+    "meaning": "Cốt truyện"
+  },
+  {
+    "no": 122,
+    "word": "Director",
+    "pos": "noun",
+    "example": "She's considered one of the best young directors in Hollywood.",
+    "meaning": "Đạo diễn"
+  },
+  {
+    "no": 123,
+    "word": "Aggressive behavior",
+    "pos": "adj",
+    "example": "Children’s behaviors have become more aggressive in recent years.",
+    "meaning": "Hành vi hung hăng"
+  },
+  {
+    "no": 124,
+    "word": "convicted of",
+    "pos": "noun",
+    "example": "The judges convicted Sunry of a serious crime",
+    "meaning": "Kết tội"
+  },
+  {
+    "no": 125,
+    "word": "Child abuse",
+    "pos": "noun",
+    "example": "Child abuse is the mistreatment of a child by a parent, older person",
+    "meaning": "Lạm dụng, ngược đãi trẻ em"
+  },
+  {
+    "no": 126,
+    "word": "Attitude",
+    "pos": "noun",
+    "example": "It's often very difficult to change people's attitudes.",
+    "meaning": "Thái độ"
+  },
+  {
+    "no": 127,
+    "word": "To commit violent acts",
+    "pos": "phrase",
+    "example": "They may even begin to commit violent acts.",
+    "meaning": "Thực hiện hành vi bạo lực"
+  },
+  {
+    "no": 128,
+    "word": "Face consequences or punishment",
+    "pos": "phrase",
+    "example": "They don’t face consequences or punishment.",
+    "meaning": "Đối diện, chịu những hệ quả hay sự trừng phạt"
+  },
+  {
+    "no": 129,
+    "word": "Their exposure to violent",
+    "pos": "phrase",
+    "example": "We can prevent their exposure to violent.",
+    "meaning": "Sự tiếp xúc với bạo lực"
+  },
+  {
+    "no": 130,
+    "word": "Murder",
+    "pos": "noun",
+    "example": "One kind of crime is murder.",
+    "meaning": "Giết người"
+  },
+  {
+    "no": 131,
+    "word": "Crime",
+    "pos": "noun",
+    "example": "One kind of crime is murder.",
+    "meaning": "Tội phạm"
+  },
+  {
+    "no": 132,
+    "word": "Reservation",
+    "pos": "noun",
+    "example": "I'd like to make a table reservation for two people for nine o'clock.",
+    "meaning": "Sự đặt chỗ"
+  },
+  {
+    "no": 133,
+    "word": "Twin bed",
+    "pos": "noun",
+    "example": "Twin rooms have two beds.",
+    "meaning": "2 giường đơn"
+  },
+  {
+    "no": 134,
+    "word": "Queen-size",
+    "pos": "noun",
+    "example": "Double rooms have either king/queen size bed.",
+    "meaning": "Giường đôi lớn"
+  },
+  {
+    "no": 135,
+    "word": "King-size",
+    "pos": "noun",
+    "example": "Double rooms have either king/queen size bed.",
+    "meaning": "Lớn hơn queen"
+  },
+  {
+    "no": 136,
+    "word": "Rollaway or extra bed",
+    "pos": "noun",
+    "example": "He has a rollaway bed in his downstairs office.",
+    "meaning": "Giường phụ"
+  },
+  {
+    "no": 137,
+    "word": "Airport shuttle",
+    "pos": "noun",
+    "example": "We offer to our guests an airport shuttle service.",
+    "meaning": "Dịch vụ đưa đón sân bay"
+  },
+  {
+    "no": 138,
+    "word": "Sauna",
+    "pos": "noun",
+    "example": "A sauna is a room in which people aim to relax in dry heat.",
+    "meaning": "Tắm hơi"
+  },
+  {
+    "no": 139,
+    "word": "In-room minibar",
+    "pos": "noun",
+    "example": "There is room service, but bedrooms have no minibar or air-conditioning.",
+    "meaning": "Tủ lạnh mini"
+  },
+  {
+    "no": 140,
+    "word": "Laundry service",
+    "pos": "noun",
+    "example": "I have enough clothes. I don’t need to use laundry service.",
+    "meaning": "Dịch vụ giặt ủi"
+  },
+  {
+    "no": 141,
+    "word": "Shoeshine service",
+    "pos": "noun",
+    "example": "Room service includes our daily maid service and our shoeshine service.",
+    "meaning": "Đánh giày"
+  },
+  {
+    "no": 142,
+    "word": "Bell/luggage service",
+    "pos": "noun",
+    "example": "A service to helps guests with their luggage.",
+    "meaning": "Xách hành lý"
+  },
+  {
+    "no": 143,
+    "word": "A suite",
+    "pos": "noun",
+    "example": "She has a suite of rooms in the hotel.",
+    "meaning": "Phòng thượng hạng"
+  },
+  {
+    "no": 144,
+    "word": "Check out",
+    "pos": "verb",
+    "example": "I want to check out of room 504.",
+    "meaning": "Trả phòng"
+  },
+  {
+    "no": 145,
+    "word": "Check in",
+    "pos": "verb",
+    "example": "I am here to check in.",
+    "meaning": "Nhận phòng, đăng ký"
+  },
+  {
+    "no": 146,
+    "word": "Satisfactory",
+    "pos": "adj",
+    "example": "The teachers seem to think his work is satisfactory.",
+    "meaning": "Thỏa mãn"
+  },
+  {
+    "no": 147,
+    "word": "Put this on",
+    "pos": "phrase",
+    "example": "Would you like to put this on your visa card?",
+    "meaning": "Trả bằng"
+  },
+  {
+    "no": 148,
+    "word": "In a hurry",
+    "pos": "phrase",
+    "example": "I am in a hurry. Talk to you later.",
+    "meaning": "Đang gấp,vội"
+  },
+  {
+    "no": 149,
+    "word": "Give someone a hand",
+    "pos": "phrase",
+    "example": "Can you give me a hand?",
+    "meaning": "Giúp đỡ"
+  },
+  {
+    "no": 150,
+    "word": "Guest",
+    "pos": "noun",
+    "example": "150 guests were invited to the wedding.",
+    "meaning": "Khách"
+  },
+  {
+    "no": 151,
+    "word": "Extra towels",
+    "pos": "noun",
+    "example": "We need extra towels to room 30 please.",
+    "meaning": "Khăn thêm"
+  },
+  {
+    "no": 152,
+    "word": "Hangers",
+    "pos": "noun",
+    "example": "We need extra hangers to room 30 please.",
+    "meaning": "Móc quần áo"
+  },
+  {
+    "no": 153,
+    "word": "Skirt",
+    "pos": "noun",
+    "example": "I love that pink skirt so much.",
+    "meaning": "Váy ngắn"
+  },
+  {
+    "no": 154,
+    "word": "An iron",
+    "pos": "noun",
+    "example": "Even Iron Man need to use an iron for his clothes.",
+    "meaning": "Bàn là, bàn ủi"
+  },
+  {
+    "no": 155,
+    "word": "A hair dryer",
+    "pos": "noun",
+    "example": "You can use a hair dryer for your wet hair.",
+    "meaning": "Máy sấy tóc"
+  },
+  {
+    "no": 156,
+    "word": "Make up the room",
+    "pos": "phrase",
+    "example": "I need a maid to make up my room.",
+    "meaning": "Dọn phòng"
+  },
+  {
+    "no": 157,
+    "word": "Turn down the bed",
+    "pos": "phrase",
+    "example": "I need the maid to come back and turn down the bed.",
+    "meaning": "Trải ga giường"
+  },
+  {
+    "no": 158,
+    "word": "Pick up the laundry",
+    "pos": "phrase",
+    "example": "Could you send someone up to pick up some laundry?",
+    "meaning": "Lấy đồ đã giặt ủi"
+  },
+  {
+    "no": 159,
+    "word": "Bring up a newspaper",
+    "pos": "phrase",
+    "example": "Can you bring up the newspaper for me?",
+    "meaning": "Giao, đưa báo"
+  },
+  {
+    "no": 160,
+    "word": "Take away the dishes",
+    "pos": "phrase",
+    "example": "I have finished my meal. You can take away the dishes.",
+    "meaning": "Thu dọn chén dĩa"
+  },
+  {
+    "no": 161,
+    "word": "Fabulous",
+    "pos": "adj",
+    "example": "The weather has been fabulous.",
+    "meaning": "Tuyệt vời,phi thường"
+  },
+  {
+    "no": 162,
+    "word": "Fountain",
+    "pos": "noun",
+    "example": "My house is near to the city’s fountain.",
+    "meaning": "Đài phun nước"
+  },
+  {
+    "no": 163,
+    "word": "Location",
+    "pos": "noun",
+    "example": "This is a great location to build a hotel.",
+    "meaning": "Địa điểm"
+  },
+  {
+    "no": 164,
+    "word": "Convenient",
+    "pos": "adj",
+    "example": "Let’s go to the convenient store near our place.",
+    "meaning": "Tiện lợi"
+  },
+  {
+    "no": 165,
+    "word": "High-tech",
+    "pos": "adj",
+    "example": "Yotel is a high-tech hotel in the city.",
+    "meaning": "Công nghệ cao/ hiện đại"
+  },
+  {
+    "no": 166,
+    "word": "Amenity",
+    "pos": "noun",
+    "example": "Our hotel has all the amenities that you need.",
+    "meaning": "Tiện nghi/ ích"
+  },
+  {
+    "no": 167,
+    "word": "Entertainment",
+    "pos": "noun",
+    "example": "You will never get bored because we have a lot of entertainment service for you.",
+    "meaning": "Giải trí"
+  },
+  {
+    "no": 168,
+    "word": "Atmosphere",
+    "pos": "noun",
+    "example": "This hotel has lots of atmosphere.",
+    "meaning": "Không gian"
+  },
+  {
+    "no": 169,
+    "word": "Affordable",
+    "pos": "adj",
+    "example": "This new phone is so affordable. I can buy it.",
+    "meaning": "Đủ sức trả/ mua"
+  },
+  {
+    "no": 170,
+    "word": "Complaint",
+    "pos": "noun",
+    "example": "She made a small complaint about the noise level.",
+    "meaning": "Lời phàn nàn"
+  },
+  {
+    "no": 171,
+    "word": "Cash",
+    "pos": "noun",
+    "example": "I don’t keep money in card. I prefer cash.",
+    "meaning": "Tiền mặt"
+  },
+  {
+    "no": 172,
+    "word": "Concierge",
+    "pos": "noun",
+    "example": "There was just the concierge left in his apartment by the gate.",
+    "meaning": "Điều phối, hỗ trợ khách hàng"
+  },
+  {
+    "no": 173,
+    "word": "Subway",
+    "pos": "noun",
+    "example": "I took the subway to midtown.",
+    "meaning": "Tàu điện ngầm"
+  },
+  {
+    "no": 174,
+    "word": "Decorate",
+    "pos": "verb",
+    "example": "I get to decorate your apartment next time.",
+    "meaning": "Trang trí"
+  },
+  {
+    "no": 175,
+    "word": "Colorful",
+    "pos": "adj",
+    "example": "Women like colorful umbrellas.",
+    "meaning": "Sặc sỡ, nhiều màu"
+  },
+  {
+    "no": 176,
+    "word": "Authentic",
+    "pos": "adj",
+    "example": "We went to an authentic Mexican restaurant for my birthday.",
+    "meaning": "Thật, xác thực"
+  },
+  {
+    "no": 177,
+    "word": "Style",
+    "pos": "noun",
+    "example": "He's got a great sense of style.",
+    "meaning": "Phong cách"
+  },
+  {
+    "no": 178,
+    "word": "Surprisingly",
+    "pos": "adv",
+    "example": "Her first work was surprisingly successful.",
+    "meaning": "Một cách bất ngờ"
+  },
+  {
+    "no": 179,
+    "word": "Value",
+    "pos": "noun",
+    "example": "The items are highly valued by collectors.",
+    "meaning": "Giá trị"
+  },
+  {
+    "no": 180,
+    "word": "Pet",
+    "pos": "noun",
+    "example": "He's a regular pet now like cat and dog.",
+    "meaning": "Thú cưng"
+  },
+  {
+    "no": 181,
+    "word": "Attraction",
+    "pos": "noun",
+    "example": "Tom spent most days at the tourist attractions of the city.",
+    "meaning": "Địa điểm thu hút"
+  },
+  {
+    "no": 182,
+    "word": "Habit",
+    "pos": "noun",
+    "example": "Both schools and parents need to educate youngsters to develop safe driving habits.",
+    "meaning": "Thói quen"
+  },
+  {
+    "no": 183,
+    "word": "Driver",
+    "pos": "noun",
+    "example": "The driver took them to a Spanish.",
+    "meaning": "Tài xế, người lái xe"
+  },
+  {
+    "no": 184,
+    "word": "Speed",
+    "pos": "noun",
+    "example": "The vehicle maintained a speed of 40 miles per hour.",
+    "meaning": "Tốc độ"
+  },
+  {
+    "no": 185,
+    "word": "Weave through",
+    "pos": "verb",
+    "example": "It took ten minutes for him to weave his way through the crowd.",
+    "meaning": "Lạn lách qua khỏi cái gì đó"
+  },
+  {
+    "no": 186,
+    "word": "Traffic",
+    "pos": "noun",
+    "example": "The accident stopped traffic for hours.",
+    "meaning": "Giao thông, xe cộ"
+  },
+  {
+    "no": 187,
+    "word": "Tailgate",
+    "pos": "verb",
+    "example": "He hit the car in front of him because he was tailgating.",
+    "meaning": "Lái xe khoảng cách quá gần"
+  },
+  {
+    "no": 188,
+    "word": "Signal",
+    "pos": "verb",
+    "example": "Giving a signal to the driver, the police officer waved the cars.",
+    "meaning": "Bật xi nhan, ra hiệu"
+  },
+  {
+    "no": 189,
+    "word": "Turn",
+    "pos": "verb",
+    "example": "I am going to turn left here.",
+    "meaning": "Rẽ hướng"
+  },
+  {
+    "no": 190,
+    "word": "Pass in a no-passing zone",
+    "pos": "verb",
+    "example": "He passed me in a no-passing zone.",
+    "meaning": "Vượt qua ở khu vực cấm vượt"
+  },
+  {
+    "no": 191,
+    "word": "Text while driving",
+    "pos": "verb",
+    "example": "We need to ban texting while driving.",
+    "meaning": "Nhắn tin khi chạy xe"
+  },
+  {
+    "no": 192,
+    "word": "Talk on the phone",
+    "pos": "noun",
+    "example": "Anne talks on the phone with her friend when she is driving.",
+    "meaning": "Nói chuyện điện thoại"
+  },
+  {
+    "no": 193,
+    "word": "Anniversary",
+    "pos": "noun",
+    "example": "Tomorrow is our fifth anniversary.",
+    "meaning": "Lễ kỷ niệm"
+  },
+  {
+    "no": 194,
+    "word": "Congratulation",
+    "pos": "noun",
+    "example": "Congratulations, you have a healthy baby boy.",
+    "meaning": "Lời chúc mừng"
+  },
+  {
+    "no": 195,
+    "word": "Kidding",
+    "pos": "verb",
+    "example": "You’ve got to be kidding.",
+    "meaning": "Đùa, giỡn"
+  },
+  {
+    "no": 196,
+    "word": "Hurt",
+    "pos": "adj",
+    "example": "Let me help you up. Are you hurt?",
+    "meaning": "Bị thương"
+  },
+  {
+    "no": 197,
+    "word": "Goodness",
+    "pos": "noun",
+    "example": "Don't cook vegetables for too long - they'll lose all their goodness.",
+    "meaning": "Đặc tính tốt, điều tốt"
+  },
+  {
+    "no": 198,
+    "word": "Accident",
+    "pos": "noun",
+    "example": "She was injured in a car/road accident (= when one car hit another).",
+    "meaning": "Tai nạn"
+  },
+  {
+    "no": 199,
+    "word": "Attention",
+    "pos": "noun",
+    "example": "Could I have your attention, please?",
+    "meaning": "Sự chú ý"
+  },
+  {
+    "no": 200,
+    "word": "Multitask",
+    "pos": "verb",
+    "example": "Women tend to multitask better than men do.",
+    "meaning": "Làm nhiều việc cùng lúc"
+  },
+  {
+    "no": 201,
+    "word": "Terrible",
+    "pos": "adj",
+    "example": "It was a terrible choice for a trip.",
+    "meaning": "Tệ, đáng sợ"
+  },
+  {
+    "no": 202,
+    "word": "Unbelievable",
+    "pos": "adj",
+    "example": "His guitar solos are just unbelievable.",
+    "meaning": "Không thể tin được"
+  },
+  {
+    "no": 203,
+    "word": "Exterior",
+    "pos": "noun",
+    "example": "The car’s exterior door badly needs to be painted.",
+    "meaning": "Bên ngoài, ngoại thất"
+  },
+  {
+    "no": 204,
+    "word": "Interior",
+    "pos": "noun",
+    "example": "Toby called from the interior of the warm car.",
+    "meaning": "Bên trong"
+  },
+  {
+    "no": 205,
+    "word": "Headlight",
+    "pos": "noun",
+    "example": "The headlight on the near side isn't working.",
+    "meaning": "Đèn pha"
+  },
+  {
+    "no": 206,
+    "word": "Engine",
+    "pos": "noun",
+    "example": "He waited to hear an engine start.",
+    "meaning": "Động cơ"
+  },
+  {
+    "no": 207,
+    "word": "Hood",
+    "pos": "noun",
+    "example": "She yanked his hood off.",
+    "meaning": "Nắp capo, cốp xe"
+  },
+  {
+    "no": 208,
+    "word": "Windshield",
+    "pos": "noun",
+    "example": "I was the guy who used to like to wipe windshields.",
+    "meaning": "Kính chắn gió"
+  },
+  {
+    "no": 209,
+    "word": "Wiper",
+    "pos": "noun",
+    "example": "You can use windshield wiper when it rains.",
+    "meaning": "Cần gạt nước"
+  },
+  {
+    "no": 210,
+    "word": "Sunroof",
+    "pos": "noun",
+    "example": "A sunroof is an optional extra.",
+    "meaning": "Cửa sổ nóc ô tô"
+  },
+  {
+    "no": 211,
+    "word": "Trunk",
+    "pos": "noun",
+    "example": "The black car sat outside the building with its trunk open.",
+    "meaning": "Cốp xe"
+  },
+  {
+    "no": 212,
+    "word": "Taillight",
+    "pos": "noun",
+    "example": "Your taillight is out.",
+    "meaning": "Đèn chiếu hậu"
+  },
+  {
+    "no": 213,
+    "word": "Bumper",
+    "pos": "noun",
+    "example": "Both vans have a bumper.",
+    "meaning": "Hãm xung"
+  },
+  {
+    "no": 214,
+    "word": "Tire",
+    "pos": "noun",
+    "example": "The tire blew out on my way to office.",
+    "meaning": "Lốp xe"
+  },
+  {
+    "no": 215,
+    "word": "Brake",
+    "pos": "noun",
+    "example": "I can’t stop. The brake didn’t work.",
+    "meaning": "Thắng xe"
+  },
+  {
+    "no": 216,
+    "word": "Emergency",
+    "pos": "noun",
+    "example": "I can’t stop. The emergency brake didn’t work.",
+    "meaning": "Khẩn cấp"
+  },
+  {
+    "no": 217,
+    "word": "Gearshift",
+    "pos": "noun",
+    "example": "It's difficult to find new gearshift for my car.",
+    "meaning": "Cần sang số"
+  },
+  {
+    "no": 218,
+    "word": "Side-view",
+    "pos": "noun",
+    "example": "You naturally look at your side view mirrors to see what's going on.",
+    "meaning": "Kính chiếu hậu hai bên xe"
+  },
+  {
+    "no": 219,
+    "word": "Rearview",
+    "pos": "noun",
+    "example": "In her rearview mirror she saw she had his attention.",
+    "meaning": "Kính chiếu hậu bên trong"
+  },
+  {
+    "no": 220,
+    "word": "Seat belt",
+    "pos": "noun",
+    "example": "Ignoring the seatbelt, she moved closer to him.",
+    "meaning": "Dây an toàn"
+  },
+  {
+    "no": 221,
+    "word": "Steering wheel",
+    "pos": "noun",
+    "example": "Turn the steering wheel hard to the right! Now!",
+    "meaning": "Bánh lái"
+  },
+  {
+    "no": 222,
+    "word": "Horn",
+    "pos": "noun",
+    "example": "A car horn outside woke him in less than five minutes.",
+    "meaning": "Còi xe"
+  },
+  {
+    "no": 223,
+    "word": "Dashboard",
+    "pos": "noun",
+    "example": "Keith took a map from the dashboard.",
+    "meaning": "Bảng đồng hồ"
+  },
+  {
+    "no": 224,
+    "word": "Gas pedal",
+    "pos": "noun",
+    "example": "She relaxed her foot on the gas pedal, and the car began to slow.",
+    "meaning": "Chân ga"
+  },
+  {
+    "no": 225,
+    "word": "Brake pedal",
+    "pos": "noun",
+    "example": "She pressed her foot down sharply on the brake pedal.",
+    "meaning": "Chân thắng"
+  },
+  {
+    "no": 226,
+    "word": "Clutch",
+    "pos": "noun",
+    "example": "Clutch is the pedal next to the brake.",
+    "meaning": "Chân côn"
+  },
+  {
+    "no": 227,
+    "word": "Passenger",
+    "pos": "noun",
+    "example": "I left a note for you on the passenger seat.",
+    "meaning": "Hành khách"
+  },
+  {
+    "no": 228,
+    "word": "Rental",
+    "pos": "noun",
+    "example": "I had to take the car back to the rental company.",
+    "meaning": "Cho mướn, thuê"
+  },
+  {
+    "no": 229,
+    "word": "Angry",
+    "pos": "adj",
+    "example": "I've never seen her look so angry.",
+    "meaning": "Tức giận"
+  },
+  {
+    "no": 230,
+    "word": "Thank goodness",
+    "pos": "noun",
+    "example": "Thank goodness. It’s over.",
+    "meaning": "Tạ ơn trời"
+  },
+  {
+    "no": 231,
+    "word": "Businesswoman",
+    "pos": "noun",
+    "example": "She is the best businesswoman of the year.",
+    "meaning": "Nữ doanh nhân"
+  },
+  {
+    "no": 232,
+    "word": "Aggressive",
+    "pos": "adj",
+    "example": "True to his word, he was aggressive without hurting her.",
+    "meaning": "Công kích, hung hăng"
+  },
+  {
+    "no": 233,
+    "word": "Tourist",
+    "pos": "noun",
+    "example": "This is the time for the tourist to visit India.",
+    "meaning": "Khách du lịch"
+  },
+  {
+    "no": 234,
+    "word": "Rough",
+    "pos": "adj",
+    "example": "For many days he wandered through rough and dangerous places.",
+    "meaning": "Gồ ghề, không bằng phẳng"
+  },
+  {
+    "no": 235,
+    "word": "Permit",
+    "pos": "verb",
+    "example": "Smoking is not permitted in the building.",
+    "meaning": "Cho phép"
+  },
+  {
+    "no": 236,
+    "word": "Destination",
+    "pos": "noun",
+    "example": "When they reached their destination, Alex stopped.",
+    "meaning": "Điểm đến"
+  },
+  {
+    "no": 237,
+    "word": "Companion",
+    "pos": "noun",
+    "example": "Dogs are important companions for many people.",
+    "meaning": "Người đồng hành"
+  },
+  {
+    "no": 238,
+    "word": "Visible",
+    "pos": "adj",
+    "example": "The ship was not visible through the fog.",
+    "meaning": "Có thể thấy được"
+  },
+  {
+    "no": 239,
+    "word": "Pick up",
+    "pos": "verb",
+    "example": "Do you need me to pick you up?",
+    "meaning": "Đón khách"
+  },
+  {
+    "no": 240,
+    "word": "Drop off",
+    "pos": "verb",
+    "example": "I will drop you off here, ok?",
+    "meaning": "Trả khách"
+  },
+  {
+    "no": 241,
+    "word": "Surrounding",
+    "pos": "noun",
+    "example": "We drove around the surrounding countryside.",
+    "meaning": "Môi trường xung quanh"
+  },
+  {
+    "no": 242,
+    "word": "Stare",
+    "pos": "verb",
+    "example": "She tried hard not to stare at the men.",
+    "meaning": "Nhìn chằm chằm"
+  },
+  {
+    "no": 243,
+    "word": "Gesture",
+    "pos": "verb",
+    "example": "Middle finger is a rude gesture.",
+    "meaning": "Ra hiệu, cử chỉ"
+  },
+  {
+    "no": 244,
+    "word": "Flash",
+    "pos": "verb",
+    "example": "Stop flashing that light in my eyes!",
+    "meaning": "Chiếu, rọi"
+  },
+  {
+    "no": 245,
+    "word": "Observe",
+    "pos": "verb",
+    "example": "Now, good people, observe me carefully.",
+    "meaning": "Quan sát"
+  },
+  {
+    "no": 246,
+    "word": "Speed limit",
+    "pos": "noun",
+    "example": "The speed limit here is 55 mph.",
+    "meaning": "Giới hạn tốc độ"
+  },
+  {
+    "no": 247,
+    "word": "Maintain",
+    "pos": "verb",
+    "example": "In order to maintain my grades at school, I must study hard.",
+    "meaning": "Duy trì"
+  },
+  {
+    "no": 248,
+    "word": "Distance",
+    "pos": "noun",
+    "example": "She kept her distance from him.",
+    "meaning": "Khoảng cách"
+  },
+  {
+    "no": 249,
+    "word": "car crash",
+    "pos": "noun",
+    "example": "When he was 10, he got into a car crash.",
+    "meaning": "Tai nạn xe, đụng xe"
+  },
+  {
+    "no": 250,
+    "word": "Inattentive",
+    "pos": "adj",
+    "example": "You were only inattentive, but you had talent.",
+    "meaning": "Không chú ý, lơ là"
+  },
+  {
+    "no": 251,
+    "word": "Control",
+    "pos": "verb",
+    "example": "I can't control it yet.",
+    "meaning": "Kiểm soát"
+  },
+  {
+    "no": 252,
+    "word": "Defensive",
+    "pos": "adj",
+    "example": "He gets defensive when I mention his driving habit.",
+    "meaning": "Phòng vệ"
+  },
+  {
+    "no": 253,
+    "word": "Danger",
+    "pos": "noun",
+    "example": "She knew what danger she was in.",
+    "meaning": "Nguy hiểm"
+  },
+  {
+    "no": 254,
+    "word": "Collision",
+    "pos": "noun",
+    "example": "Two drivers were killed in collision between a car and a taxi.",
+    "meaning": "Sự va chạm"
+  },
+  {
+    "no": 255,
+    "word": "Suddenly",
+    "pos": "adv",
+    "example": "He suddenly decided to leave.",
+    "meaning": "Đột ngột"
+  },
+  {
+    "no": 256,
+    "word": "A compact car",
+    "pos": "other",
+    "example": "They sold their van and bought a compact car.",
+    "meaning": "Xe hạng nhỏ"
+  },
+  {
+    "no": 257,
+    "word": "A minivan",
+    "pos": "other",
+    "example": "They sold their minivan and bought a SUV.",
+    "meaning": "Loại xe thiết kế không gian rộng"
+  },
+  {
+    "no": 258,
+    "word": "A luxury car",
+    "pos": "other",
+    "example": "He hopes to buy a luxury car one day.",
+    "meaning": "Xe hạng sang"
+  },
+  {
+    "no": 259,
+    "word": "A convertible",
+    "pos": "other",
+    "example": "We want to buy a four-seater convertible car.",
+    "meaning": "Xe mui trần"
+  },
+  {
+    "no": 260,
+    "word": "An SUV",
+    "pos": "other",
+    "example": "You can now rent an SUV.",
+    "meaning": "Xe thể thao đa dụng"
+  },
+  {
+    "no": 261,
+    "word": "Appearance",
+    "pos": "noun",
+    "example": "You shouldn't judge a man by his appearance.",
+    "meaning": "Vẻ ngoài, diện mạo"
+  },
+  {
+    "no": 262,
+    "word": "haircut",
+    "pos": "noun",
+    "example": "He got a haircut.",
+    "meaning": "Cắt tóc"
+  },
+  {
+    "no": 263,
+    "word": "Facials",
+    "pos": "noun",
+    "example": "Beauty therapist offering services such as facials & manicures.",
+    "meaning": "Chăm sóc da mặt"
+  },
+  {
+    "no": 264,
+    "word": "Shaves",
+    "pos": "noun",
+    "example": "I'd like a shave.",
+    "meaning": "Cạo câu"
+  },
+  {
+    "no": 265,
+    "word": "Manicures",
+    "pos": "noun",
+    "example": "Beauty therapist offering services such as facials & manicures.",
+    "meaning": "Làm móng tay"
+  },
+  {
+    "no": 266,
+    "word": "Pedicure",
+    "pos": "noun",
+    "example": "Beauty therapist offering services such as pedicure & manicures.",
+    "meaning": "Làm móng chân"
+  },
+  {
+    "no": 267,
+    "word": "Kickboxing",
+    "pos": "noun",
+    "example": "I've just started kickboxing.",
+    "meaning": "Google it :)"
+  },
+  {
+    "no": 268,
+    "word": "Pilates",
+    "pos": "noun",
+    "example": "She was in decent shape from Pilates and the gym.",
+    "meaning": "Google it :)"
+  },
+  {
+    "no": 269,
+    "word": "Terrific",
+    "pos": "adj",
+    "example": "Wynn was going to make a terrific friend.",
+    "meaning": "Tuyệt vời"
+  },
+  {
+    "no": 270,
+    "word": "Make an appointment",
+    "pos": "phrase",
+    "example": "I can make it to my appointment without you.",
+    "meaning": "Đăng ký cuộc hẹn"
+  },
+  {
+    "no": 271,
+    "word": "Cancel an appointment",
+    "pos": "phrase",
+    "example": "I'd like to cancel my appointment for tomorrow.",
+    "meaning": "Hủy"
+  },
+  {
+    "no": 272,
+    "word": "Customary",
+    "pos": "adj",
+    "example": "It is customary to hold the door open for someone behind you",
+    "meaning": "Lẽ thường, phong tục"
+  },
+  {
+    "no": 273,
+    "word": "Client",
+    "pos": "noun",
+    "example": "Meeting with a client, he'll be back soon.",
+    "meaning": "Khách hang"
+  },
+  {
+    "no": 274,
+    "word": "A comb",
+    "pos": "noun",
+    "example": "I'll keep the comb and brush.",
+    "meaning": "Lược"
+  },
+  {
+    "no": 275,
+    "word": "A brush",
+    "pos": "noun",
+    "example": "I'll keep the comb and brush.",
+    "meaning": "Bàn chải"
+  },
+  {
+    "no": 276,
+    "word": "A toothbrush",
+    "pos": "noun",
+    "example": "I'll keep the comb and toothbrush.",
+    "meaning": "Bàn chải đánh răng"
+  },
+  {
+    "no": 277,
+    "word": "A razor",
+    "pos": "noun",
+    "example": "He put the razor in his shirt pocket.",
+    "meaning": "Đồ cạo râu"
+  },
+  {
+    "no": 278,
+    "word": "A nail clipper",
+    "pos": "noun",
+    "example": "She took out a pair of nail clippers and began cutting her nails.",
+    "meaning": "Đồ cắt móng tay/chân"
+  },
+  {
+    "no": 279,
+    "word": "A nail file",
+    "pos": "noun",
+    "example": "She picked up a nail-file.",
+    "meaning": "Đồ giũa móng tay"
+  },
+  {
+    "no": 280,
+    "word": "Soap",
+    "pos": "noun",
+    "example": "He smelled of soap, and his hair was wet.",
+    "meaning": "Xà phòng"
+  },
+  {
+    "no": 281,
+    "word": "Deodorant",
+    "pos": "noun",
+    "example": "She applies deodorant to her armpits after shower.",
+    "meaning": "Chất khử mùi"
+  },
+  {
+    "no": 282,
+    "word": "Aftershave",
+    "pos": "noun",
+    "example": "Get a fresh modern aftershave lotion.",
+    "meaning": "Dung dịch sau khi cạo râu"
+  },
+  {
+    "no": 283,
+    "word": "Toothpaste",
+    "pos": "noun",
+    "example": "You must put toothpaste on your toothbrush 1st.",
+    "meaning": "Kem đánh răng"
+  },
+  {
+    "no": 284,
+    "word": "Shampoo",
+    "pos": "noun",
+    "example": "It had to be the shampoo or soap.",
+    "meaning": "Dầu gội"
+  },
+  {
+    "no": 285,
+    "word": "Hairspray",
+    "pos": "noun",
+    "example": "He wears far too much hairspray for my liking.",
+    "meaning": "Gôm xịt tóc"
+  },
+  {
+    "no": 286,
+    "word": "Sunscreen",
+    "pos": "noun",
+    "example": "A sunscreen lotion may help protect from sun damage.",
+    "meaning": "Kem chống lắm"
+  },
+  {
+    "no": 287,
+    "word": "Dental floss",
+    "pos": "noun",
+    "example": "In the bathroom she slid dental floss in and out between her teeth.",
+    "meaning": "Chỉ nha khoa"
+  },
+  {
+    "no": 288,
+    "word": "Lotion",
+    "pos": "noun",
+    "example": "The scent of her lotion still hung in the room.",
+    "meaning": "Sữa dưỡng"
+  },
+  {
+    "no": 289,
+    "word": "Lipstick",
+    "pos": "noun",
+    "example": "She applied light colored lipstick.",
+    "meaning": "Son môi"
+  },
+  {
+    "no": 290,
+    "word": "Mascara",
+    "pos": "noun",
+    "example": "We all liked the brown mascara and brownie lip.",
+    "meaning": "Tô mi"
+  },
+  {
+    "no": 291,
+    "word": "Eye shadow",
+    "pos": "noun",
+    "example": "She's wearing eye shadow.",
+    "meaning": "Phấn mắt"
+  },
+  {
+    "no": 292,
+    "word": "Face powder",
+    "pos": "noun",
+    "example": "This face powder will enhance your natural colouring.",
+    "meaning": "Phấn đánh mặt"
+  },
+  {
+    "no": 293,
+    "word": "Nail polish",
+    "pos": "noun",
+    "example": "I also want a bright red nail polish.",
+    "meaning": "Sơn móng"
+  },
+  {
+    "no": 294,
+    "word": "Salon",
+    "pos": "noun",
+    "example": "My hairdresser has opened a new salon.",
+    "meaning": "Thẩm mỹ viện"
+  },
+  {
+    "no": 295,
+    "word": "Cosmetic surgery",
+    "pos": "noun",
+    "example": "Jones had cosmetic surgery to repair the damage to his face.",
+    "meaning": "Phẫu thuật thẩm mỹ"
+  },
+  {
+    "no": 296,
+    "word": "Wrinkle and sun damage",
+    "pos": "noun",
+    "example": "I have wrinkle and sun damage.",
+    "meaning": "Da nhăn và cháy nắng"
+  },
+  {
+    "no": 297,
+    "word": "A face-lift",
+    "pos": "noun",
+    "example": "Is face-lift an option for me?",
+    "meaning": "Căng da mặt"
+  },
+  {
+    "no": 298,
+    "word": "A chemical peel",
+    "pos": "noun",
+    "example": "The client leaves with the chemical peel solution on their face.",
+    "meaning": "Lột da hóa học"
+  },
+  {
+    "no": 299,
+    "word": "Improve",
+    "pos": "verb",
+    "example": "I want to improve my appearance.",
+    "meaning": "Cải thiện"
+  },
+  {
+    "no": 300,
+    "word": "A piece of cake=easy",
+    "pos": "phrase",
+    "example": "This job interview will be a piece of cake for you.",
+    "meaning": "Dễ"
+  },
+  {
+    "no": 301,
+    "word": "Procedure",
+    "pos": "noun",
+    "example": "Installing a car battery is a simple procedure.",
+    "meaning": "Hủy"
+  },
+  {
+    "no": 302,
+    "word": "A cosmetic surgeon",
+    "pos": "noun",
+    "example": "One ageing woman describes her experience of going to a plastic surgeon.",
+    "meaning": "Bác sĩ phẫu thuật thẫm mỹ"
+  },
+  {
+    "no": 303,
+    "word": "Perform",
+    "pos": "verb",
+    "example": "Dr. Wang will perform this surgery.",
+    "meaning": "Thực hiện"
+  },
+  {
+    "no": 304,
+    "word": "Liposuction",
+    "pos": "noun",
+    "example": "The liposuction was performed in two separate procedures.",
+    "meaning": "Hút mỡ"
+  },
+  {
+    "no": 305,
+    "word": "Overweight",
+    "pos": "adj",
+    "example": "His overweight partner was a quiet person.",
+    "meaning": "Thừa cân"
+  },
+  {
+    "no": 306,
+    "word": "Hair restoration",
+    "pos": "noun",
+    "example": "Hair restoration is a long procedure to help bald guys.",
+    "meaning": "Phục hồi tóc"
+  },
+  {
+    "no": 307,
+    "word": "Physical feature",
+    "pos": "noun",
+    "example": "Native people of difference parts of the world have different physical features.",
+    "meaning": "Đặc điểm thể chất"
+  },
+  {
+    "no": 308,
+    "word": "Outer/ Inner beauty",
+    "pos": "noun",
+    "example": "Anderson grew to understand the importance of outer/inner beauty.",
+    "meaning": "Vẻ đẹp bên ngoài/ nội tâm"
+  },
+  {
+    "no": 309,
+    "word": "Attractive/ unattractive",
+    "pos": "adj",
+    "example": "She is the most attractive/unattractive girl in school.",
+    "meaning": "Hấp dẫn"
+  },
+  {
+    "no": 310,
+    "word": "Youth",
+    "pos": "noun",
+    "example": "I was a fairly good football player in my youth.",
+    "meaning": "Thời trẻ, thanh xuân"
+  },
+  {
+    "no": 311,
+    "word": "Health",
+    "pos": "noun",
+    "example": "My health is the most important thing.",
+    "meaning": "Sức khỏe"
+  },
+  {
+    "no": 312,
+    "word": "Patience",
+    "pos": "noun",
+    "example": "There was a limit to his patience.",
+    "meaning": "Sự kiên nhẫn"
+  },
+  {
+    "no": 313,
+    "word": "Warmth",
+    "pos": "noun",
+    "example": "The warmth of his smile makes me feel alive.",
+    "meaning": "Sự ấm áp, ân cần"
+  },
+  {
+    "no": 314,
+    "word": "Kindness",
+    "pos": "noun",
+    "example": "I've shown you what kindness I possess.",
+    "meaning": "Lòng tốt, sự tử tế"
+  },
+  {
+    "no": 315,
+    "word": "fat",
+    "pos": "adj",
+    "example": "He eats all the time but he never gets fat",
+    "meaning": "Béo, mập"
+  },
+  {
+    "no": 316,
+    "word": "fat",
+    "pos": "noun",
+    "example": "This product contains no animal fat",
+    "meaning": "Chất béo"
+  },
+  {
+    "no": 317,
+    "word": "oil",
+    "pos": "noun",
+    "example": "Do you paint in oils or water colors?",
+    "meaning": "Dầu ăn, dầu hỏa, dầu vẻ tranh"
+  },
+  {
+    "no": 318,
+    "word": "sweet",
+    "pos": "noun",
+    "example": "She bought a packet of sweets to suck on the way.",
+    "meaning": "Kẹo,"
+  },
+  {
+    "no": 319,
+    "word": "sweet",
+    "pos": "adj",
+    "example": "I prefer salty snacks to sweet ones",
+    "meaning": "Ngọt"
+  },
+  {
+    "no": 320,
+    "word": "diet",
+    "pos": "noun",
+    "example": "Diet varies between different countries in the world",
+    "meaning": "Chế độ ăn kiêng"
+  },
+  {
+    "no": 321,
+    "word": "diet",
+    "pos": "verb",
+    "example": "You should be able to reduce your weight by careful dieting",
+    "meaning": "Ăn kiêng"
+  },
+  {
+    "no": 322,
+    "word": "balance",
+    "pos": "noun",
+    "example": "overseas investments can add balance to an investment portfolio",
+    "meaning": "Thăng bằng"
+  },
+  {
+    "no": 323,
+    "word": "balance",
+    "pos": "verb",
+    "example": "The flamingos balanced gracefully on one leg",
+    "meaning": "Làm cho thằng bằng"
+  },
+  {
+    "no": 324,
+    "word": "health",
+    "pos": "noun",
+    "example": "I had to give up drinking for health reasons",
+    "meaning": "Sức khỏe"
+  },
+  {
+    "no": 325,
+    "word": "healthy",
+    "pos": "adj",
+    "example": "She's a normal, healthy child",
+    "meaning": "Khỏe mạnh"
+  },
+  {
+    "no": 326,
+    "word": "dairy",
+    "pos": "noun",
+    "example": "I was advised not to eat too much dairy",
+    "meaning": "Sản phẩm bơ sữa"
+  },
+  {
+    "no": 327,
+    "word": "dairy",
+    "pos": "adj",
+    "example": "The shop doesn’t stock much dairy produce-only fresh milk, actually.",
+    "meaning": "Sản phẩm làm từ sửa"
+  },
+  {
+    "no": 328,
+    "word": "serve",
+    "pos": "verb",
+    "example": "they serve wine instead of beer.",
+    "meaning": "Phục vụ"
+  },
+  {
+    "no": 329,
+    "word": "calcium",
+    "pos": "noun",
+    "example": "Calcium is a chemical element that presents in teeth, bones",
+    "meaning": "Chất can-xi"
+  },
+  {
+    "no": 330,
+    "word": "fruit",
+    "pos": "noun",
+    "example": "Oranges, apples, pears, and bananas are all types of fruit",
+    "meaning": "Trái cây"
+  },
+  {
+    "no": 331,
+    "word": "fruit",
+    "pos": "verb",
+    "example": "Over the last few years, our apple trees have been fruiting much earlier than usual",
+    "meaning": "Làm cho cây đậu nhiều trái"
+  },
+  {
+    "no": 332,
+    "word": "vitamin",
+    "pos": "noun",
+    "example": "Oranges are full of vitamin C",
+    "meaning": "Vi-ta-min, sinh tố"
+  },
+  {
+    "no": 333,
+    "word": "fiber",
+    "pos": "noun",
+    "example": "Doctors recommend a diet of fruits, vegetables, and grains that are high in fiber.",
+    "meaning": "Chất xơ"
+  },
+  {
+    "no": 334,
+    "word": "grain",
+    "pos": "noun",
+    "example": "A few chickens were scratching around in the yard for grain.",
+    "meaning": "Hạt"
+  },
+  {
+    "no": 335,
+    "word": "pasta",
+    "pos": "noun",
+    "example": "Spaghetti, lasagna, ravioli, and cannelloni are all types of pasta.",
+    "meaning": "Mỳ ống"
+  },
+  {
+    "no": 336,
+    "word": "carbohydrate",
+    "pos": "noun",
+    "example": "Bread, fruits, and vegetables consist of too much carbohydrate.",
+    "meaning": "Chất các-bon"
+  },
+  {
+    "no": 337,
+    "word": "bean",
+    "pos": "noun",
+    "example": "The beans will only germinate if the temperature is warm enough.",
+    "meaning": "Hạt đâu"
+  },
+  {
+    "no": 338,
+    "word": "protein",
+    "pos": "noun",
+    "example": "Meat and fish are a vital source of protein.",
+    "meaning": "Chất đạm"
+  },
+  {
+    "no": 339,
+    "word": "leafy",
+    "pos": "adj",
+    "example": "People love the leafy streets and period houses of the area",
+    "meaning": "Nhiều lá"
+  },
+  {
+    "no": 340,
+    "word": "poultry",
+    "pos": "noun",
+    "example": "Some poultry farmers keep turkeys and ducks as well as chickens.",
+    "meaning": "Gia ầm"
+  },
+  {
+    "no": 341,
+    "word": "legume",
+    "pos": "noun",
+    "example": "he sows a mixture of grasses and legumes",
+    "meaning": "Cây họ đậu"
+  },
+  {
+    "no": 342,
+    "word": "avoid",
+    "pos": "verb",
+    "example": "I try to avoid supermarkets on Saturdays - they're always so busy",
+    "meaning": "Tránh né"
+  },
+  {
+    "no": 343,
+    "word": "resist",
+    "pos": "verb",
+    "example": "The town had been besieged for two months but still resisted the aggressors.",
+    "meaning": "Kháng cự"
+  },
+  {
+    "no": 344,
+    "word": "craving",
+    "pos": "noun",
+    "example": "We had a craving for zucchini bread.",
+    "meaning": "Thèm thuồng"
+  },
+  {
+    "no": 345,
+    "word": "admit",
+    "pos": "verb",
+    "example": "the office finally admitted that several prisoners had been injured",
+    "meaning": "Thừa nhận"
+  },
+  {
+    "no": 346,
+    "word": "calorie",
+    "pos": "noun",
+    "example": "There are about 50 calories in an apple",
+    "meaning": "Nhiệt lượng, ca-lo"
+  },
+  {
+    "no": 347,
+    "word": "anyway",
+    "pos": "adv",
+    "example": "How she lives with him is beyond me. Anyway, I really like her",
+    "meaning": "Dù sao"
+  },
+  {
+    "no": 348,
+    "word": "turn down",
+    "pos": "verb",
+    "example": "the company has suffered a dramatic turn down after a storm of bad publicity",
+    "meaning": "Giảm xuống"
+  },
+  {
+    "no": 349,
+    "word": "description",
+    "pos": "noun",
+    "example": "people who had seen him were able to give a description",
+    "meaning": "Sự miêu tả"
+  },
+  {
+    "no": 350,
+    "word": "mushroom",
+    "pos": "noun",
+    "example": "this recipe needs to choose mushrooms with large caps",
+    "meaning": "Cây mấm"
+  },
+  {
+    "no": 351,
+    "word": "mushroom",
+    "pos": "verb",
+    "example": "The number of computers in schools has mushroomed in recent years",
+    "meaning": "Mọc nhanh như nấm"
+  },
+  {
+    "no": 352,
+    "word": "vegan",
+    "pos": "noun",
+    "example": "I'm a strict vegan",
+    "meaning": "Thuần chay"
+  },
+  {
+    "no": 353,
+    "word": "Atkins diet",
+    "pos": "noun",
+    "example": "In Atkins diet, people eat protein and no or few carbohydrates to lose body weight",
+    "meaning": "Ăn kiêng Atkins"
+  },
+  {
+    "no": 354,
+    "word": "passion",
+    "pos": "noun",
+    "example": "Football arouses a good deal of passion among its fans",
+    "meaning": "Niềm đam mê"
+  },
+  {
+    "no": 355,
+    "word": "eater",
+    "pos": "noun",
+    "example": "it was a good place to dine if you were a fish eater",
+    "meaning": "Người ăn"
+  },
+  {
+    "no": 356,
+    "word": "drinker",
+    "pos": "noun",
+    "example": "He's a light drinker",
+    "meaning": "Người uống rượu"
+  },
+  {
+    "no": 357,
+    "word": "addict",
+    "pos": "noun",
+    "example": "I'm a shopping addict",
+    "meaning": "Con nghiện"
+  },
+  {
+    "no": 358,
+    "word": "lover",
+    "pos": "noun",
+    "example": "They were friends before they became lovers",
+    "meaning": "Người yêu"
+  },
+  {
+    "no": 359,
+    "word": "sushi",
+    "pos": "noun",
+    "example": "I ate the sushi plain, without soy sauce or wasabi",
+    "meaning": "Su-shi"
+  },
+  {
+    "no": 360,
+    "word": "asparagus",
+    "pos": "noun",
+    "example": "Host-finding is probably easier for asparagus flies than for most other nephritides.",
+    "meaning": "Măng tây"
+  },
+  {
+    "no": 361,
+    "word": "definitely",
+    "pos": "adv",
+    "example": "I will definitely be at the airport to meet you",
+    "meaning": "Chắc chắn"
+  },
+  {
+    "no": 362,
+    "word": "excuse",
+    "pos": "noun",
+    "example": "No one will have the excuse that they didn’t know",
+    "meaning": "Lời bào chữa"
+  },
+  {
+    "no": 363,
+    "word": "excuse",
+    "pos": "verb",
+    "example": "Nothing can excuse that sort of behavior.",
+    "meaning": "Bào chữa"
+  },
+  {
+    "no": 364,
+    "word": "decline",
+    "pos": "verb",
+    "example": "Caroline declined the coffee",
+    "meaning": "Từ chối"
+  },
+  {
+    "no": 365,
+    "word": "religion",
+    "pos": "noun",
+    "example": "What do you think is the role of religion in the modern world?",
+    "meaning": "Tôn giáo"
+  },
+  {
+    "no": 366,
+    "word": "allergic",
+    "pos": "adj",
+    "example": "I'm allergic to cats.",
+    "meaning": "Dị ứng"
+  },
+  {
+    "no": 367,
+    "word": "broccoli",
+    "pos": "noun",
+    "example": "Evaluation of various color hydro mulches and weed fabric on broccoli insect populations",
+    "meaning": "Bông cải xanh"
+  },
+  {
+    "no": 368,
+    "word": "steak",
+    "pos": "noun",
+    "example": "Shall we have steak for dinner?",
+    "meaning": "Bó hầm"
+  },
+  {
+    "no": 369,
+    "word": "disgust",
+    "pos": "noun",
+    "example": "She walked out in disgust",
+    "meaning": "Sự ghê tởm"
+  },
+  {
+    "no": 370,
+    "word": "disgust",
+    "pos": "verb",
+    "example": "Doesn't all this violence on TV disgust you?",
+    "meaning": "Ghê tởm"
+  },
+  {
+    "no": 371,
+    "word": "spicy",
+    "pos": "adj",
+    "example": "Do you like spicy food?",
+    "meaning": "Vị cay"
+  },
+  {
+    "no": 372,
+    "word": "octopus",
+    "pos": "noun",
+    "example": "Octopus is a sea creature with a soft oval body and eight tentacles",
+    "meaning": "Bạch tuộc"
+  },
+  {
+    "no": 373,
+    "word": "shellfish",
+    "pos": "noun",
+    "example": "This species is harmful to marine shellfish",
+    "meaning": "Động vât có vỏ"
+  },
+  {
+    "no": 374,
+    "word": "tofu",
+    "pos": "noun",
+    "example": "Inside the container was a stick with a piece of tofu and a mushroom",
+    "meaning": "Đậu hủ"
+  },
+  {
+    "no": 375,
+    "word": "beet",
+    "pos": "noun",
+    "example": "Data are pooled over beets and lettuce because there was no crop by seed meal interaction for either year.",
+    "meaning": "Củ cải đường"
+  },
+  {
+    "no": 376,
+    "word": "gain",
+    "pos": "verb",
+    "example": "I have gained weight over the years",
+    "meaning": "Thu được"
+  },
+  {
+    "no": 377,
+    "word": "gain",
+    "pos": "noun",
+    "example": "the mayor was accused of using municipal funds for personal gain",
+    "meaning": "Sự tăng thêm"
+  },
+  {
+    "no": 378,
+    "word": "struggle",
+    "pos": "verb",
+    "example": "he struggled to break free",
+    "meaning": "Đấu tranh"
+  },
+  {
+    "no": 379,
+    "word": "struggle",
+    "pos": "noun",
+    "example": "It was a terrible struggle for him to accept her death",
+    "meaning": "Cuộc đấu tranh"
+  },
+  {
+    "no": 380,
+    "word": "consume",
+    "pos": "verb",
+    "example": "People consume a good deal of sugar in drinks",
+    "meaning": "Tiêu thụ"
+  },
+  {
+    "no": 381,
+    "word": "sauce",
+    "pos": "noun",
+    "example": "The cubes can be added to soups and sauces",
+    "meaning": "Nước xốt"
+  },
+  {
+    "no": 382,
+    "word": "clue",
+    "pos": "noun",
+    "example": "police officers are still searching for clues",
+    "meaning": "Manh mối"
+  },
+  {
+    "no": 383,
+    "word": "researcher",
+    "pos": "noun",
+    "example": "A medical researcher who pioneered the development of antibiotics",
+    "meaning": "Nhà nghiên cứu"
+  },
+  {
+    "no": 384,
+    "word": "conclude",
+    "pos": "verb",
+    "example": "We concluded by singing carols",
+    "meaning": "Kết luận"
+  },
+  {
+    "no": 385,
+    "word": "tend",
+    "pos": "verb",
+    "example": "Her hair tended to come loose",
+    "meaning": "Có xu hướng"
+  },
+  {
+    "no": 386,
+    "word": "reach",
+    "pos": "verb",
+    "example": "She reached out to squeeze Hope's hand",
+    "meaning": "Chạm tới"
+  },
+  {
+    "no": 387,
+    "word": "extensive",
+    "pos": "adj",
+    "example": "Her knowledge of music is extensive",
+    "meaning": "Sâu rộng"
+  },
+  {
+    "no": 388,
+    "word": "issue",
+    "pos": "noun",
+    "example": "The issue of promissory notes by the bank",
+    "meaning": "Vấn đề"
+  },
+  {
+    "no": 389,
+    "word": "fairly",
+    "pos": "adj",
+    "example": "he could not fairly be accused of wasting police time",
+    "meaning": "Công bằng"
+  },
+  {
+    "no": 390,
+    "word": "contrast",
+    "pos": "noun",
+    "example": "The day began cold and blustery, in contrast to almost two weeks of uninterrupted sunshine",
+    "meaning": "Sự tương phản"
+  },
+  {
+    "no": 391,
+    "word": "contrast",
+    "pos": "verb",
+    "example": "His friend's success contrasted with his own failure",
+    "meaning": "Tương phản"
+  },
+  {
+    "no": 392,
+    "word": "squeeze",
+    "pos": "verb",
+    "example": "Kate squeezed his hand affectionately",
+    "meaning": "Vắt kiệt"
+  },
+  {
+    "no": 393,
+    "word": "squeezs",
+    "pos": "noun",
+    "example": "She gave the present a quick squeeze and tried to guess what was inside",
+    "meaning": "Sự ép, sức ép"
+  },
+  {
+    "no": 394,
+    "word": "ability",
+    "pos": "noun",
+    "example": "The manager had lost his ability to motivate the players",
+    "meaning": "Có khả năng"
+  },
+  {
+    "no": 395,
+    "word": "sense",
+    "pos": "verb",
+    "example": "With the first frost, they could sense a change in the days",
+    "meaning": "Cảm giác"
+  },
+  {
+    "no": 396,
+    "word": "sense",
+    "pos": "noun",
+    "example": "the bear has a keen sense of smell that enables it to hunt at dusk",
+    "meaning": "Giác quan"
+  },
+  {
+    "no": 397,
+    "word": "argue",
+    "pos": "verb",
+    "example": "She was too tired to argue the point",
+    "meaning": "Tranh luận"
+  },
+  {
+    "no": 398,
+    "word": "quality",
+    "pos": "noun",
+    "example": "The food was of such poor/low quality",
+    "meaning": "Chất lượng"
+  },
+  {
+    "no": 399,
+    "word": "cheese",
+    "pos": "noun",
+    "example": "Would you like a slice/piece of cheese with your bread?",
+    "meaning": "Pho mai"
+  },
+  {
+    "no": 400,
+    "word": "can",
+    "pos": "noun",
+    "example": "You'll need a can of tuna for this recipe.",
+    "meaning": "Cái hộp, cái lon"
+  },
+  {
+    "no": 401,
+    "word": "can",
+    "pos": "verb",
+    "example": "He works in a factory where they can fruit",
+    "meaning": "Đóng hộp"
+  },
+  {
+    "no": 402,
+    "word": "frozen",
+    "pos": "adj",
+    "example": "They skated over the frozen lake.",
+    "meaning": "Đông cứng"
+  },
+  {
+    "no": 403,
+    "word": "despite",
+    "pos": "adj",
+    "example": "he remains a great leader despite age and infirmity",
+    "meaning": "Mặc dù"
+  },
+  {
+    "no": 404,
+    "word": "report",
+    "pos": "verb",
+    "example": "We called the insurance company to report the theft",
+    "meaning": "Báo cáo"
+  },
+  {
+    "no": 405,
+    "word": "report",
+    "pos": "noun",
+    "example": "She sent in weekly reports on the situation.",
+    "meaning": "Bài báo"
+  },
+  {
+    "no": 406,
+    "word": "rate",
+    "pos": "noun",
+    "example": "the crime rate rose by 26 percent.",
+    "meaning": "Tỉ lệ"
+  },
+  {
+    "no": 407,
+    "word": "obesity",
+    "pos": "noun",
+    "example": "A diet that is high in fat and sugar can lead to obesity.",
+    "meaning": "Béo phì"
+  },
+  {
+    "no": 408,
+    "word": "extreme",
+    "pos": "adv",
+    "example": "People here are living in conditions of extreme poverty.",
+    "meaning": "Rất lớn"
+  },
+  {
+    "no": 409,
+    "word": "overweight",
+    "pos": "adj",
+    "example": "He used to be very overweight",
+    "meaning": "Thừ cân"
+  },
+  {
+    "no": 410,
+    "word": "acceptance",
+    "pos": "noun",
+    "example": "He had an acceptance from the magazine",
+    "meaning": "Sự chấp thuận"
+  },
+  {
+    "no": 411,
+    "word": "grow",
+    "pos": "verb",
+    "example": "This plant grows best in the shade",
+    "meaning": "Lớn lên"
+  },
+  {
+    "no": 412,
+    "word": "frame",
+    "pos": "verb",
+    "example": "I keep meaning to get that photo framed",
+    "meaning": "Đóng khung"
+  },
+  {
+    "no": 413,
+    "word": "assessment",
+    "pos": "noun",
+    "example": "Would you say that is a fair assessment of the situation",
+    "meaning": "Sự đánh giá"
+  },
+  {
+    "no": 414,
+    "word": "dessert",
+    "pos": "noun",
+    "example": "If you make the main course, I'll make a dessert",
+    "meaning": "Món tráng miệng"
+  },
+  {
+    "no": 415,
+    "word": "illness",
+    "pos": "noun",
+    "example": "He died after a long illness.",
+    "meaning": "Bệnh"
+  },
+  {
+    "no": 416,
+    "word": "local",
+    "pos": "adj",
+    "example": "Most of the local population depend on fishing for their income.",
+    "meaning": "Thuộc địa phương"
+  },
+  {
+    "no": 417,
+    "word": "local",
+    "pos": "noun",
+    "example": "the street was full of locals and tourists",
+    "meaning": "Địa phương"
+  },
+  {
+    "no": 418,
+    "word": "terrific",
+    "pos": "adj",
+    "example": "Mr. Jones thought my history paper was terrific.",
+    "meaning": "Thơm ngon"
+  },
+  {
+    "no": 419,
+    "word": "terrible",
+    "pos": "adj",
+    "example": "The stranger gave a terrible smile.",
+    "meaning": "Khủng khiếp"
+  },
+  {
+    "no": 420,
+    "word": "smell",
+    "pos": "verb",
+    "example": "I think I can smell something burning",
+    "meaning": "Ngửi mùi"
+  },
+  {
+    "no": 421,
+    "word": "smell",
+    "pos": "noun",
+    "example": "There's a delicious smell in here",
+    "meaning": "Mùi"
+  },
+  {
+    "no": 422,
+    "word": "taste",
+    "pos": "verb",
+    "example": "she had never tasted ice cream before",
+    "meaning": "Nếm thử"
+  },
+  {
+    "no": 423,
+    "word": "taste",
+    "pos": "noun",
+    "example": "the wine had a fruity taste",
+    "meaning": "Mùi vị"
+  },
+  {
+    "no": 424,
+    "word": "salty",
+    "pos": "adj",
+    "example": "I love peanuts and other salty snacks.",
+    "meaning": "Vị mặn"
+  },
+  {
+    "no": 425,
+    "word": "sour",
+    "pos": "adj",
+    "example": "she sampled the wine and found it was sour",
+    "meaning": "chua"
+  },
+  {
+    "no": 426,
+    "word": "soft",
+    "pos": "adj",
+    "example": "the ground was soft beneath their feet",
+    "meaning": "Mềm mại"
+  },
+  {
+    "no": 427,
+    "word": "hard",
+    "pos": "adj",
+    "example": "they work hard at school",
+    "meaning": "Cứng, chăm chỉ"
+  },
+  {
+    "no": 428,
+    "word": "chewy",
+    "pos": "adj",
+    "example": "the rye bread has a nice, chewy texture",
+    "meaning": "dai"
+  },
+  {
+    "no": 429,
+    "word": "crunchy",
+    "pos": "adj",
+    "example": "bake until the topping is crunchy",
+    "meaning": "giòn"
+  },
+  {
+    "no": 430,
+    "word": "grasshopper",
+    "pos": "noun",
+    "example": "Some experiments were carried out on this subject with some of the common grasshoppers.",
+    "meaning": "Con châu chấu"
+  },
+  {
+    "no": 431,
+    "word": "mochi",
+    "pos": "noun",
+    "example": "Cooked mochi is more sticky than conventional Japanese rice.",
+    "meaning": "Bánh bao Nhật"
+  },
+  {
+    "no": 432,
+    "word": "kim chee",
+    "pos": "noun",
+    "example": "Gimbap is often eaten during picnics or outdoor events, or as a light lunch, served with danmuji or kimchi",
+    "meaning": "Cải muối Hàn Quốc"
+  },
+  {
+    "no": 433,
+    "word": "cabbage",
+    "pos": "noun",
+    "example": "I'd have cabbage galore in the bank if I were more frugal",
+    "meaning": "Cải bắp"
+  },
+  {
+    "no": 434,
+    "word": "caviar",
+    "pos": "noun",
+    "example": "Caviar is the pickled roe of sturgeon or other large fish, eaten as a delicacy.",
+    "meaning": "Trứng cá muối"
+  },
+  {
+    "no": 435,
+    "word": "Jell-O",
+    "pos": "noun",
+    "example": "Jell-O is a fruit-flavored gelatin dessert made from a commercially prepared powder.",
+    "meaning": "Rau câu Mỹ"
+  },
+  {
+    "no": 436,
+    "word": "recommend",
+    "pos": "verb",
+    "example": "George had recommended some local architects",
+    "meaning": "Giới thiệu"
+  },
+  {
+    "no": 437,
+    "word": "flour",
+    "pos": "noun",
+    "example": "To make the pastry, sieve the flour and salt into a mixing bowl.",
+    "meaning": "Bột mì"
+  },
+  {
+    "no": 438,
+    "word": "clam",
+    "pos": "noun",
+    "example": "Clam is a marine bivalve mollusk with shells of equal size.",
+    "meaning": "Con ngao"
+  },
+  {
+    "no": 439,
+    "word": "salmon",
+    "pos": "noun",
+    "example": "I chose the salmon for my main course.",
+    "meaning": "Cá hồi"
+  },
+  {
+    "no": 440,
+    "word": "scallop",
+    "pos": "noun",
+    "example": "These demarcate the so-called \"scallops\", or commissural leaflets.",
+    "meaning": "Con sò"
+  },
+  {
+    "no": 441,
+    "word": "shrimp",
+    "pos": "noun",
+    "example": "Shrimp is a very small sea creature similar to a prawn but smaller, or its flesh eaten as food",
+    "meaning": "Con tôm"
+  },
+  {
+    "no": 442,
+    "word": "grapefruit",
+    "pos": "noun",
+    "example": "Before producing vegetables, this site was an abandoned grapefruit grove.",
+    "meaning": "Bưởi"
+  },
+  {
+    "no": 443,
+    "word": "squid",
+    "pos": "noun",
+    "example": "Studies of parasites as tags for marine invertebrates have concentrated on squid.",
+    "meaning": "Mực ống"
+  },
+  {
+    "no": 444,
+    "word": "peanut",
+    "pos": "noun",
+    "example": "Children can choke on peanuts",
+    "meaning": "Đậu phụng"
+  },
+  {
+    "no": 445,
+    "word": "lime",
+    "pos": "noun",
+    "example": "Lime is a green, oval fruit whose juice has a sour taste",
+    "meaning": "Trái chanh"
+  },
+  {
+    "no": 446,
+    "word": "pepper",
+    "pos": "noun",
+    "example": "The pasta was served in a scream sauce spiked with black pepper.",
+    "meaning": "Tiêu xanh"
+  },
+  {
+    "no": 447,
+    "word": "ingredient",
+    "pos": "noun",
+    "example": "pork is an important ingredient in many stir-fried dishes",
+    "meaning": "Thành phần"
+  },
+  {
+    "no": 448,
+    "word": "soy",
+    "pos": "noun",
+    "example": "Soy is a key ingredient in livestock feed.",
+    "meaning": "Đậu nành"
+  },
+  {
+    "no": 449,
+    "word": "sesame",
+    "pos": "noun",
+    "example": "Sesame is a herb grown for its small oval seeds and its oil",
+    "meaning": "Vừng, mè"
+  },
+  {
+    "no": 450,
+    "word": "lettuce",
+    "pos": "noun",
+    "example": "Lettuce is a plant with large, green leaves, eaten uncooked in salads.",
+    "meaning": "Rau diếp"
+  },
+  {
+    "no": 451,
+    "word": "garlic",
+    "pos": "noun",
+    "example": "This recipe takes four cloves of garlic",
+    "meaning": "Tỏi"
+  },
+  {
+    "no": 452,
+    "word": "onion",
+    "pos": "noun",
+    "example": "Lightly brown the onion before adding the tomatoes.",
+    "meaning": "Củ hành"
+  },
+  {
+    "no": 453,
+    "word": "avocado",
+    "pos": "noun",
+    "example": "They grow avocados which taste sensational.",
+    "meaning": "Trái bơ"
+  },
+  {
+    "no": 454,
+    "word": "parsley",
+    "pos": "noun",
+    "example": "Parsley is an herb with curly or flat green leaves, used to add flavor to food or to decorate it.",
+    "meaning": "Ngò tây"
+  },
+  {
+    "no": 455,
+    "word": "mint",
+    "pos": "noun",
+    "example": "I tried sucking a mint to stop myself coughing.",
+    "meaning": "Cây bạc hà"
+  },
+  {
+    "no": 456,
+    "word": "cracked wheat",
+    "pos": "noun",
+    "example": "Cracked wheat is grains of wheat that have been crushed into small pieces.",
+    "meaning": "Lúa mì nứt"
+  },
+  {
+    "no": 457,
+    "word": "pork",
+    "pos": "noun",
+    "example": "I much prefer kitchen to beef or pork",
+    "meaning": "Thịt heo"
+  },
+  {
+    "no": 458,
+    "word": "raising",
+    "pos": "noun",
+    "example": "Raisin is a dried black grape",
+    "meaning": "Nho khô"
+  },
+  {
+    "no": 459,
+    "word": "personality",
+    "pos": "noun",
+    "example": "She had a sunny personality that was very engaging.",
+    "meaning": "Nhân cách"
+  },
+  {
+    "no": 460,
+    "word": "psychology",
+    "pos": "noun",
+    "example": "She studied psychology at Harvard.",
+    "meaning": "Tâm lý học"
+  },
+  {
+    "no": 461,
+    "word": "affect",
+    "pos": "verb",
+    "example": "The divorce affected every aspect of her life.",
+    "meaning": "ảnh hưởng"
+  },
+  {
+    "no": 462,
+    "word": "effect",
+    "pos": "noun",
+    "example": "I think I'm suffering from the effects of too little sleep.",
+    "meaning": "Sự ảnh hưởng"
+  },
+  {
+    "no": 463,
+    "word": "confirm",
+    "pos": "verb",
+    "example": "He report confirms that a diet rich in vitamin C can help to prevent cataracts.",
+    "meaning": "Xác nhận"
+  },
+  {
+    "no": 464,
+    "word": "appeal",
+    "pos": "verb",
+    "example": "She appealed to Germany for political asylum.",
+    "meaning": "Kêu gọi"
+  },
+  {
+    "no": 465,
+    "word": "expert",
+    "pos": "noun",
+    "example": "He is an expert in handling the media.",
+    "meaning": "Chuyên gia"
+  },
+  {
+    "no": 466,
+    "word": "attract",
+    "pos": "verb",
+    "example": "These flowers are brightly colored in order to attract butterflies.",
+    "meaning": "Thu hút"
+  },
+  {
+    "no": 467,
+    "word": "noticeable",
+    "pos": "adj",
+    "example": "There has been a noticeable improvement in Tim's cooking.",
+    "meaning": "Đáng chú ý"
+  },
+  {
+    "no": 468,
+    "word": "temper",
+    "pos": "noun",
+    "example": "He rushed out in a very bad temper.",
+    "meaning": "Nóng nảy"
+  },
+  {
+    "no": 469,
+    "word": "oppose",
+    "pos": "verb",
+    "example": "The military has opposed any cuts in defense spending.",
+    "meaning": "Chống đối"
+  },
+  {
+    "no": 470,
+    "word": "process",
+    "pos": "verb",
+    "example": "They processed down the aisle.",
+    "meaning": "Xử lý"
+  },
+  {
+    "no": 471,
+    "word": "appetite",
+    "pos": "noun",
+    "example": "He has a healthy appetite.",
+    "meaning": "Khao khát"
+  },
+  {
+    "no": 472,
+    "word": "preference",
+    "pos": "noun",
+    "example": "He chose a clock in preference to a watch.",
+    "meaning": "Sở thích"
+  },
+  {
+    "no": 473,
+    "word": "emerald",
+    "pos": "noun",
+    "example": "The leaves are emerald green.",
+    "meaning": "Ngọc lục bảo"
+  },
+  {
+    "no": 474,
+    "word": "lilac",
+    "pos": "noun",
+    "example": "The lilacs are in bloom.",
+    "meaning": "Hoa cà"
+  },
+  {
+    "no": 475,
+    "word": "associate",
+    "pos": "verb",
+    "example": "I associated wealth with freedom.",
+    "meaning": "Liên kết"
+  },
+  {
+    "no": 476,
+    "word": "wallpaper",
+    "pos": "noun",
+    "example": "Wallpaper is a paper that is pasted in vertical strips over the walls of a room.",
+    "meaning": "Giấy dán tường"
+  },
+  {
+    "no": 477,
+    "word": "feminine",
+    "pos": "adj",
+    "example": "The current style in evening wear is soft, romantic, and feminine.",
+    "meaning": "Giống nữ, nữ tính"
+  },
+  {
+    "no": 478,
+    "word": "masculine",
+    "pos": "adj",
+    "example": "He is outstandingly handsome and robust, very masculine.",
+    "meaning": "Phái nam"
+  },
+  {
+    "no": 479,
+    "word": "pull",
+    "pos": "verb",
+    "example": "I pulled the door shut behind me.",
+    "meaning": "Kéo túm"
+  },
+  {
+    "no": 480,
+    "word": "silly",
+    "pos": "adj",
+    "example": "“Don't be silly!” she said.",
+    "meaning": "Ngớ ngẩn"
+  },
+  {
+    "no": 481,
+    "word": "sudden",
+    "pos": "adj",
+    "example": "He had a sudden heart attack while he was on holiday.",
+    "meaning": "Bất thình lình"
+  },
+  {
+    "no": 482,
+    "word": "truly",
+    "pos": "adv",
+    "example": "He speaks truly.",
+    "meaning": "Thành thật"
+  },
+  {
+    "no": 483,
+    "word": "principle",
+    "pos": "noun",
+    "example": "The first principle of all things was water.",
+    "meaning": "Nguyên tắc"
+  },
+  {
+    "no": 484,
+    "word": "advantage",
+    "pos": "noun",
+    "example": "Companies with a computerized database are at an advantage.",
+    "meaning": "Lợi thế"
+  },
+  {
+    "no": 485,
+    "word": "opportunity",
+    "pos": "noun",
+    "example": "we may see increased opportunities for export.",
+    "meaning": "Cơ hội"
+  },
+  {
+    "no": 486,
+    "word": "socialize",
+    "pos": "verb",
+    "example": "He didn't mind socializing with his staff.",
+    "meaning": "Giao lưu, xã hội hóa"
+  },
+  {
+    "no": 487,
+    "word": "expect",
+    "pos": "verb",
+    "example": "He expects the stock market to sink further.",
+    "meaning": "Chờ đợi"
+  },
+  {
+    "no": 488,
+    "word": "acquaintance",
+    "pos": "noun",
+    "example": "The students had little acquaintance with the language.",
+    "meaning": "Người quen"
+  },
+  {
+    "no": 489,
+    "word": "mind",
+    "pos": "verb",
+    "example": "I don't mind the rain.",
+    "meaning": "Chú ý"
+  },
+  {
+    "no": 490,
+    "word": "awesome",
+    "pos": "adj",
+    "example": "You look totally awesome in that dress.",
+    "meaning": "Tuyệt vời"
+  },
+  {
+    "no": 491,
+    "word": "thrilling",
+    "pos": "adj",
+    "example": "It was a thrilling game.",
+    "meaning": "Kịch tính"
+  },
+  {
+    "no": 492,
+    "word": "weird",
+    "pos": "adj",
+    "example": "Her boyfriend's a bit weird but she's nice.",
+    "meaning": "Kì dị"
+  },
+  {
+    "no": 493,
+    "word": "horrible",
+    "pos": "adj",
+    "example": "It's a horrible sight.",
+    "meaning": "Khiếp sợ"
+  },
+  {
+    "no": 494,
+    "word": "frightening",
+    "pos": "adj",
+    "example": "It is frightening to think what might happen if she left him.",
+    "meaning": "Khủng khiếp"
+  },
+  {
+    "no": 495,
+    "word": "depress",
+    "pos": "verb",
+    "example": "That first day at school depressed me.",
+    "meaning": "Chán nản"
+  },
+  {
+    "no": 496,
+    "word": "depressed",
+    "pos": "adj",
+    "example": "She became deeply depressed when her husband died.",
+    "meaning": "Buồn rầu"
+  },
+  {
+    "no": 497,
+    "word": "upset",
+    "pos": "adj",
+    "example": "She looked pale and upset.",
+    "meaning": "Buồn bã"
+  },
+  {
+    "no": 498,
+    "word": "apologize",
+    "pos": "verb",
+    "example": "We apologize to him for our error.",
+    "meaning": "Xin lỗi"
+  },
+  {
+    "no": 499,
+    "word": "extrovert",
+    "pos": "noun",
+    "example": "his extrovert personality made him the ideal host.",
+    "meaning": "Hướng ngoại"
+  },
+  {
+    "no": 500,
+    "word": "introvert",
+    "pos": "noun",
+    "example": "It was found to be too long, introverted, and serious for popular taste.",
+    "meaning": "Hướng nội"
+  },
+  {
+    "no": 501,
+    "word": "vacation",
+    "pos": "noun",
+    "example": "His marriage was the reason for the vacation of his fellowship.",
+    "meaning": "Kỳ nghỉ"
+  },
+  {
+    "no": 502,
+    "word": "origin",
+    "pos": "noun",
+    "example": "The terminology has its origins in America.",
+    "meaning": "Nguồn gốc"
+  },
+  {
+    "no": 503,
+    "word": "development",
+    "pos": "noun",
+    "example": "She traces the development of the novel.",
+    "meaning": "Phát triển"
+  },
+  {
+    "no": 504,
+    "word": "nurture",
+    "pos": "noun",
+    "example": "Which do you believe has the strongest influence on how children develop - nature or nurture?",
+    "meaning": "Nuôi dưỡng"
+  },
+  {
+    "no": 505,
+    "word": "define",
+    "pos": "verb",
+    "example": "The contract will seek to define the client's obligations.",
+    "meaning": "Định nghĩa"
+  },
+  {
+    "no": 506,
+    "word": "manner",
+    "pos": "noun",
+    "example": "Didn't your mother teach you any manners?",
+    "meaning": "Cách thức"
+  },
+  {
+    "no": 507,
+    "word": "pattern",
+    "pos": "noun",
+    "example": "The pattern of family life has been changing over recent years.",
+    "meaning": "Mẫu"
+  },
+  {
+    "no": 508,
+    "word": "lifetime",
+    "pos": "noun",
+    "example": "A watch of this quality should last a lifetime.",
+    "meaning": "Cả đời"
+  },
+  {
+    "no": 509,
+    "word": "predictable",
+    "pos": "adj",
+    "example": "The market is volatile and never predictable.",
+    "meaning": "Có thể đoán trước"
+  },
+  {
+    "no": 510,
+    "word": "cope",
+    "pos": "verb",
+    "example": "It all got too much for me and I couldn't cope.",
+    "meaning": "Đương đầu"
+  },
+  {
+    "no": 511,
+    "word": "trouble",
+    "pos": "noun",
+    "example": "He was not troubled by doubts.",
+    "meaning": "Rắc rối"
+  },
+  {
+    "no": 512,
+    "word": "emotion",
+    "pos": "noun",
+    "example": "Fear had become his dominant emotion.",
+    "meaning": "Cảm xúc"
+  },
+  {
+    "no": 513,
+    "word": "spectrum",
+    "pos": "noun",
+    "example": "Self-help books are covering a broader and broader spectrum.",
+    "meaning": "Quang phổ"
+  },
+  {
+    "no": 514,
+    "word": "psychologist",
+    "pos": "noun",
+    "example": "I'm attending a psychologist.",
+    "meaning": "Nhà tâm lý học"
+  },
+  {
+    "no": 515,
+    "word": "ordinary",
+    "pos": "adj",
+    "example": "He sets out to depict ordinary people.",
+    "meaning": "Bình thường"
+  },
+  {
+    "no": 516,
+    "word": "debate",
+    "pos": "verb",
+    "example": "The date when people first entered America is hotly debated.",
+    "meaning": "Tranh luận"
+  },
+  {
+    "no": 517,
+    "word": "combination",
+    "pos": "noun",
+    "example": "A combination of tiredness and boredom caused me to fall asleep.",
+    "meaning": "Sự phối hợp"
+  },
+  {
+    "no": 518,
+    "word": "influence",
+    "pos": "noun",
+    "example": "I was still under the influence of my parents.",
+    "meaning": "Sự ảnh hưởng"
+  },
+  {
+    "no": 519,
+    "word": "influence",
+    "pos": "verb",
+    "example": "Government regulations can influence behavior, but often without changing underlying values and motivations.",
+    "meaning": "Ảnh hưởng"
+  },
+  {
+    "no": 520,
+    "word": "determine",
+    "pos": "verb",
+    "example": "It will be her mental attitude that determines her future.",
+    "meaning": "Quyết định"
+  },
+  {
+    "no": 521,
+    "word": "form",
+    "pos": "noun",
+    "example": "Her obsession has taken the form of compulsive exercise.",
+    "meaning": "Hình thức"
+  },
+  {
+    "no": 522,
+    "word": "form",
+    "pos": "verb",
+    "example": "The company was formed in 1982.",
+    "meaning": "Hình thành"
+  },
+  {
+    "no": 523,
+    "word": "continuum",
+    "pos": "noun",
+    "example": "It's not \"left-wing or right-wing\" - political opinion is a long continuum.",
+    "meaning": "Liên tục"
+  },
+  {
+    "no": 524,
+    "word": "characteristic",
+    "pos": "noun",
+    "example": "Unfortunately a big nose is a family characteristic.",
+    "meaning": "Nét đặc trưng"
+  },
+  {
+    "no": 525,
+    "word": "inherit",
+    "pos": "verb",
+    "example": "She inherited a fortune from her father.",
+    "meaning": "Thừa kế"
+  },
+  {
+    "no": 526,
+    "word": "biologically",
+    "pos": "adv",
+    "example": "Men and women are different biologically.",
+    "meaning": "Về mặt sinh học"
+  },
+  {
+    "no": 527,
+    "word": "gene",
+    "pos": "noun",
+    "example": "Proteins coded directly by genes.",
+    "meaning": "Gien"
+  },
+  {
+    "no": 528,
+    "word": "genetic",
+    "pos": "adj",
+    "example": "Cystic fibrosis is caused by a genetic defect.",
+    "meaning": "Di truyền"
+  },
+  {
+    "no": 529,
+    "word": "controversy",
+    "pos": "noun",
+    "example": "The announcement ended a protracted controversy.",
+    "meaning": "Cuôc tranh luận"
+  },
+  {
+    "no": 530,
+    "word": "discover",
+    "pos": "verb",
+    "example": "She discovered her lover in the arms of another woman.",
+    "meaning": "Khám phá"
+  },
+  {
+    "no": 531,
+    "word": "conduct",
+    "pos": "verb",
+    "example": "In the second trial he conducted his own defense.",
+    "meaning": "Tiến hành"
+  },
+  {
+    "no": 532,
+    "word": "settle",
+    "pos": "verb",
+    "example": "Every effort was made to settle the dispute.",
+    "meaning": "Giải quyết"
+  },
+  {
+    "no": 533,
+    "word": "discard",
+    "pos": "verb",
+    "example": "Hilary bundled up the clothes she had discarded.",
+    "meaning": "Loại bỏ"
+  },
+  {
+    "no": 534,
+    "word": "remain",
+    "pos": "verb",
+    "example": "A cloister is all that remains of the monastery.",
+    "meaning": "Còn xót lại"
+  },
+  {
+    "no": 535,
+    "word": "anger",
+    "pos": "noun",
+    "example": "Anger is a strong feeling of annoyance, displeasure, or hostility.",
+    "meaning": "Sự phẩn nộ"
+  },
+  {
+    "no": 536,
+    "word": "trait",
+    "pos": "noun",
+    "example": "He was a letter-of-the-law man, a common trait among coaches.",
+    "meaning": "Đặc điểm"
+  },
+  {
+    "no": 537,
+    "word": "seek",
+    "pos": "verb",
+    "example": "They came here to seek shelter from biting winter winds.",
+    "meaning": "Tìm kiếm"
+  },
+  {
+    "no": 538,
+    "word": "peace",
+    "pos": "noun",
+    "example": "You can while away an hour or two in peace and seclusion.",
+    "meaning": "Hòa bình"
+  },
+  {
+    "no": 539,
+    "word": "mixture",
+    "pos": "noun",
+    "example": "Mixture is a substance made by mixing other substances together.",
+    "meaning": "Hỗn hợp"
+  },
+  {
+    "no": 540,
+    "word": "sibling",
+    "pos": "noun",
+    "example": "I have four siblings: three brothers and a sister.",
+    "meaning": "Anh chị em"
+  },
+  {
+    "no": 541,
+    "word": "critical",
+    "pos": "adj",
+    "example": "He was critical of many U.S. welfare programs.",
+    "meaning": "Phê phán"
+  },
+  {
+    "no": 542,
+    "word": "dissatisfy",
+    "pos": "verb",
+    "example": "What is it about these words that dissatisfies you?",
+    "meaning": "Không hài lòng"
+  },
+  {
+    "no": 543,
+    "word": "obey",
+    "pos": "verb",
+    "example": "I always obey my father.",
+    "meaning": "Tuân theo"
+  },
+  {
+    "no": 544,
+    "word": "push",
+    "pos": "verb",
+    "example": "She pushed her glass toward him.",
+    "meaning": "Đẩy"
+  },
+  {
+    "no": 545,
+    "word": "jealous",
+    "pos": "adj",
+    "example": "He grew jealous of her success.",
+    "meaning": "Ghen tị"
+  },
+  {
+    "no": 546,
+    "word": "rebellious",
+    "pos": "verb",
+    "example": "He smoothed back a rebellious lock of hair.",
+    "meaning": "Ương ngạnh"
+  },
+  {
+    "no": 547,
+    "word": "wash",
+    "pos": "verb",
+    "example": "I stripped and washed myself all over.",
+    "meaning": "Rửa, giặt"
+  },
+  {
+    "no": 548,
+    "word": "position",
+    "pos": "noun",
+    "example": "Mrs. Snell had taken up her position on the bottom step of the stairs.",
+    "meaning": "Vị trí"
+  },
+  {
+    "no": 549,
+    "word": "rebel",
+    "pos": "verb",
+    "example": "The people rebelled against the harsh new government.",
+    "meaning": "Nổi loạn"
+  },
+  {
+    "no": 550,
+    "word": "lovable",
+    "pos": "adj",
+    "example": "He has a lovable, sweet personality.",
+    "meaning": "Đáng yêu"
+  },
+  {
+    "no": 551,
+    "word": "object",
+    "pos": "verb",
+    "example": "No one objected when the boss said it was time to go home.",
+    "meaning": "Phản bác"
+  },
+  {
+    "no": 552,
+    "word": "criticism",
+    "pos": "noun",
+    "example": "He received a lot of criticism.",
+    "meaning": "Sự chỉ trích"
+  },
+  {
+    "no": 553,
+    "word": "exhibit",
+    "pos": "noun",
+    "example": "The museum is rich in exhibits.",
+    "meaning": "Triển lãm"
+  },
+  {
+    "no": 554,
+    "word": "jewelry",
+    "pos": "noun",
+    "example": "She had silver hair and chunky gold jewelry.",
+    "meaning": "Đồ trang sức"
+  },
+  {
+    "no": 555,
+    "word": "pottery",
+    "pos": "noun",
+    "example": "They sell pottery and other handmade goods",
+    "meaning": "Đồ gốm"
+  },
+  {
+    "no": 556,
+    "word": "drawing",
+    "pos": "noun",
+    "example": "She gave me a beautiful drawing of a horse.",
+    "meaning": "Bản vẽ"
+  },
+  {
+    "no": 557,
+    "word": "sculpture",
+    "pos": "noun",
+    "example": "Tom teaches sculpture at the local art school.",
+    "meaning": "Điêu khắc"
+  },
+  {
+    "no": 558,
+    "word": "painting",
+    "pos": "noun",
+    "example": "The walls are covered in oil paintings.",
+    "meaning": "Bức vẽ"
+  },
+  {
+    "no": 559,
+    "word": "photography",
+    "pos": "noun",
+    "example": "She's taking an evening class in photography.",
+    "meaning": "Nhiếp ảnh"
+  },
+  {
+    "no": 560,
+    "word": "gallery",
+    "pos": "noun",
+    "example": "He frequently exhibits at the art gallery.",
+    "meaning": "Bộ sưu tập"
+  },
+  {
+    "no": 561,
+    "word": "necklace",
+    "pos": "noun",
+    "example": "Her diamond necklace glittered brilliantly under the spotlights.",
+    "meaning": "Vòng đeo cổ"
+  },
+  {
+    "no": 562,
+    "word": "provoke",
+    "pos": "noun",
+    "example": "The decision provoked a storm of protest from civil rights organizations.",
+    "meaning": "Chọc giận"
+  },
+  {
+    "no": 563,
+    "word": "impressive",
+    "pos": "adj",
+    "example": "That was an impressive performance from such a young tennis player.",
+    "meaning": "Ấn tượng"
+  },
+  {
+    "no": 564,
+    "word": "artistic",
+    "pos": "adj",
+    "example": "That's a very artistic flower arrangement you have there.",
+    "meaning": "Thuộc về nghệ thuật"
+  },
+  {
+    "no": 565,
+    "word": "judge",
+    "pos": "verb",
+    "example": "It is hard to judge whether such opposition is justified.",
+    "meaning": "Phán đáon"
+  },
+  {
+    "no": 566,
+    "word": "abstract",
+    "pos": "adj",
+    "example": "Truth and beauty are abstract concepts.",
+    "meaning": "Trừu tượng"
+  },
+  {
+    "no": 567,
+    "word": "realistic",
+    "pos": "adj",
+    "example": "Jobs are scarce at the moment, so you've got to be realistic.",
+    "meaning": "Thực tế"
+  },
+  {
+    "no": 568,
+    "word": "traditional",
+    "pos": "adj",
+    "example": "She's very traditional (in her ideas and opinions).",
+    "meaning": "Truyền thống"
+  },
+  {
+    "no": 569,
+    "word": "modern",
+    "pos": "adj",
+    "example": "We're in the very modern-looking building opposite the station.",
+    "meaning": "Hiện đại"
+  },
+  {
+    "no": 570,
+    "word": "recommend",
+    "pos": "verb",
+    "example": "George had recommended some local architects.",
+    "meaning": "Giới thiệu"
+  },
+  {
+    "no": 571,
+    "word": "pyramid",
+    "pos": "noun",
+    "example": "The acrobats formed a pyramid by standing on each other's shoulders.",
+    "meaning": "Kim tự tháp"
+  },
+  {
+    "no": 572,
+    "word": "add",
+    "pos": "verb",
+    "example": "This development added to the problems facing the staff.",
+    "meaning": "Cộng thêm"
+  },
+  {
+    "no": 573,
+    "word": "create",
+    "pos": "verb",
+    "example": "He created a thirty-acre lake.",
+    "meaning": "Tạo nên"
+  },
+  {
+    "no": 574,
+    "word": "design",
+    "pos": "verb",
+    "example": "A number of architectural students were designing a factory.",
+    "meaning": "Thiết kế"
+  },
+  {
+    "no": 575,
+    "word": "melody",
+    "pos": "noun",
+    "example": "He picked out an intricate melody on his guitar.",
+    "meaning": "Giai điệu"
+  },
+  {
+    "no": 576,
+    "word": "composer",
+    "pos": "noun",
+    "example": "Mozart was her favorite composer.",
+    "meaning": "Nhà soạn nhạc"
+  },
+  {
+    "no": 577,
+    "word": "terracotta",
+    "pos": "noun",
+    "example": "I've painted my bedroom terracotta.",
+    "meaning": "Đất nung"
+  },
+  {
+    "no": 578,
+    "word": "figure",
+    "pos": "noun",
+    "example": "She had always been so proud of her figure.",
+    "meaning": "Nhân vật, tượng"
+  },
+  {
+    "no": 579,
+    "word": "filmmaker",
+    "pos": "noun",
+    "example": "It is a term applied by academics, not by the filmmakers or filmgoers.",
+    "meaning": "Nhà làm phim"
+  },
+  {
+    "no": 580,
+    "word": "printmaker",
+    "pos": "noun",
+    "example": "He is a painter and printmaker.",
+    "meaning": "Thợ in"
+  },
+  {
+    "no": 581,
+    "word": "weaver",
+    "pos": "noun",
+    "example": "An estimated 1 million sari weavers are facing almost certain ruin.",
+    "meaning": "Thợ dệt"
+  },
+  {
+    "no": 582,
+    "word": "rug",
+    "pos": "noun",
+    "example": "My dog loves lying on the rug in front of the fire.",
+    "meaning": "Tấm thảm"
+  },
+  {
+    "no": 583,
+    "word": "jade",
+    "pos": "noun",
+    "example": "The jewelry is crafted from carved jade and bone.",
+    "meaning": "Ngọc bích"
+  },
+  {
+    "no": 584,
+    "word": "wood",
+    "pos": "noun",
+    "example": "He gathered some wood to build a fire.",
+    "meaning": "Gỗ"
+  },
+  {
+    "no": 585,
+    "word": "handmade",
+    "pos": "adj",
+    "example": "Handmade products are becoming increasingly popular.",
+    "meaning": "Làm bằng tay"
+  },
+  {
+    "no": 586,
+    "word": "handicraft",
+    "pos": "noun",
+    "example": "The huge market is noted for superb local food specialities and handicrafts.",
+    "meaning": "Thủ công"
+  },
+  {
+    "no": 587,
+    "word": "pitcher",
+    "pos": "noun",
+    "example": "Catchers flash signs in code to the pitcher as they crouch behind the plate.",
+    "meaning": "Cái bình"
+  },
+  {
+    "no": 588,
+    "word": "ceramic",
+    "pos": "noun",
+    "example": "Using glass and ceramic cups and mugs instead of Styrofoam or paper cups would cut waste.",
+    "meaning": "Gốm sứ"
+  },
+  {
+    "no": 589,
+    "word": "silver",
+    "pos": "noun",
+    "example": "The dark hair was now highlighted with silver.",
+    "meaning": "Bạc"
+  },
+  {
+    "no": 590,
+    "word": "bracelet",
+    "pos": "noun",
+    "example": "I took the bracelet back to the jewelers’ because the catch was faulty.",
+    "meaning": "Vòng đeo tay"
+  },
+  {
+    "no": 591,
+    "word": "bowl",
+    "pos": "noun",
+    "example": "Would you like a bowl of soup?",
+    "meaning": "Tô, bát"
+  },
+  {
+    "no": 592,
+    "word": "quilt",
+    "pos": "noun",
+    "example": "The roof space should be insulated with a glass-fiber quilt at least 100 mm thick.",
+    "meaning": "Cái chăn"
+  },
+  {
+    "no": 593,
+    "word": "tribe",
+    "pos": "noun",
+    "example": "The whole tribe seem to have disappeared off the face of the earth.",
+    "meaning": "Bộ lạc"
+  },
+  {
+    "no": 594,
+    "word": "Sew-sewed- sewn",
+    "pos": "verb",
+    "example": "My grandmother taught me to sew.",
+    "meaning": "May, khâu"
+  },
+  {
+    "no": 595,
+    "word": "beeswax",
+    "pos": "noun",
+    "example": "Historically, the basic medium for wax modelling was beeswax.",
+    "meaning": "Sáp ong"
+  },
+  {
+    "no": 596,
+    "word": "unique",
+    "pos": "adj",
+    "example": "I'd recognize your handwriting anywhere - it's unique.",
+    "meaning": "Độc nhất"
+  },
+  {
+    "no": 597,
+    "word": "decoration",
+    "pos": "noun",
+    "example": "He's good at cake decoration.",
+    "meaning": "Trang trí"
+  },
+  {
+    "no": 598,
+    "word": "vase",
+    "pos": "noun",
+    "example": "The vase landed on the floor with a crash.",
+    "meaning": "Cái bình hoa"
+  },
+  {
+    "no": 599,
+    "word": "doll",
+    "pos": "noun",
+    "example": "She had a doll tucked under her arm.",
+    "meaning": "Búp bê"
+  },
+  {
+    "no": 600,
+    "word": "oblige",
+    "pos": "verb",
+    "example": "Doctors are obliged by law to keep patients alive while there is a chance of recovery.",
+    "meaning": "Bắt buộc"
+  },
+  {
+    "no": 601,
+    "word": "refuse",
+    "pos": "verb",
+    "example": "I refused to answer.",
+    "meaning": "Từ chối"
+  },
+  {
+    "no": 602,
+    "word": "claim",
+    "pos": "verb",
+    "example": "He claimed that he came from a wealthy, educated family.",
+    "meaning": "Yêu cầu"
+  },
+  {
+    "no": 603,
+    "word": "scribble",
+    "pos": "verb",
+    "example": "Hastily he scribbled in the margin.",
+    "meaning": "Viết nguệch ngoạc"
+  },
+  {
+    "no": 604,
+    "word": "doodle",
+    "pos": "verb",
+    "example": "She'd doodled all over her textbooks.",
+    "meaning": "Vẽ nguêch ngoạc"
+  },
+  {
+    "no": 605,
+    "word": "evidence",
+    "pos": "noun",
+    "example": "The study finds little evidence of overt discrimination.",
+    "meaning": "Chứng cứ"
+  },
+  {
+    "no": 606,
+    "word": "passionate",
+    "pos": "adj",
+    "example": "He's passionate about football.",
+    "meaning": "Đam mê"
+  },
+  {
+    "no": 607,
+    "word": "motivate",
+    "pos": "verb",
+    "example": "He was primarily motivated by the desire for profit.",
+    "meaning": "Động viên"
+  },
+  {
+    "no": 608,
+    "word": "brain",
+    "pos": "noun",
+    "example": "Success requires brain as well as brawn.",
+    "meaning": "Óc, não"
+  },
+  {
+    "no": 609,
+    "word": "potential",
+    "pos": "adj",
+    "example": "A number of potential buyers have expressed interest in the company.",
+    "meaning": "Tiềm năng"
+  },
+  {
+    "no": 610,
+    "word": "govern",
+    "pos": "verb",
+    "example": "He was incapable of governing the country.",
+    "meaning": "Quản lý"
+  },
+  {
+    "no": 611,
+    "word": "response",
+    "pos": "noun",
+    "example": "Without waiting for a response, she returned to her newspaper.",
+    "meaning": "Sự đáp lại"
+  },
+  {
+    "no": 612,
+    "word": "relationship",
+    "pos": "noun",
+    "example": "The study will assess the relationship between unemployment and political attitudes.",
+    "meaning": "Mối quan hệ"
+  },
+  {
+    "no": 613,
+    "word": "scale",
+    "pos": "noun",
+    "example": "How would you rate his work on a scale of 1 to 5?",
+    "meaning": "Tỉ lệ"
+  },
+  {
+    "no": 614,
+    "word": "inspired",
+    "pos": "adj",
+    "example": "They had to thank the goalie for some inspired saves.",
+    "meaning": "Truyền cảm hứng"
+  },
+  {
+    "no": 615,
+    "word": "capture",
+    "pos": "verb",
+    "example": "The Russians captured 13,000 men.",
+    "meaning": "Bắt lấy"
+  },
+  {
+    "no": 616,
+    "word": "similarity",
+    "pos": "noun",
+    "example": "The similarity of symptoms makes them hard to diagnose.",
+    "meaning": "Giống nhau"
+  },
+  {
+    "no": 617,
+    "word": "fascinate",
+    "pos": "verb",
+    "example": "She was fascinated to learn about this strange land.",
+    "meaning": "Mê hoặc"
+  },
+  {
+    "no": 618,
+    "word": "theme",
+    "pos": "noun",
+    "example": "The theme of the sermon was reverence.",
+    "meaning": "Chủ đề"
+  },
+  {
+    "no": 619,
+    "word": "touch",
+    "pos": "verb",
+    "example": "I didn't play her records or touch any of her stuff.",
+    "meaning": "Chạm"
+  },
+  {
+    "no": 620,
+    "word": "explore",
+    "pos": "verb",
+    "example": "The project encourages children to explore the world of photography.",
+    "meaning": "Khám phá"
+  },
+  {
+    "no": 621,
+    "word": "attract",
+    "pos": "verb",
+    "example": "The circus is attracting huge crowds/audiences.",
+    "meaning": "Thu hút"
+  },
+  {
+    "no": 622,
+    "word": "architect",
+    "pos": "noun",
+    "example": "Bevan was the architect of the British National Health Service.",
+    "meaning": "Kiến trúc sư"
+  },
+  {
+    "no": 623,
+    "word": "carve",
+    "pos": "verb",
+    "example": "The wood was carved with runes.",
+    "meaning": "Khắc chạm"
+  },
+  {
+    "no": 624,
+    "word": "metal",
+    "pos": "noun",
+    "example": "Being a metal, aluminum readily conducts heat.",
+    "meaning": "Kim loại"
+  },
+  {
+    "no": 625,
+    "word": "statue",
+    "pos": "noun",
+    "example": "They planned to erect a statue to the president.",
+    "meaning": "Bức tượng"
+  },
+  {
+    "no": 626,
+    "word": "academia",
+    "pos": "noun",
+    "example": "He spent his working life in academia.",
+    "meaning": "Học viện"
+  },
+  {
+    "no": 627,
+    "word": "Cyberspace",
+    "pos": "noun",
+    "example": "I stayed in cyberspace for just a few minutes.",
+    "meaning": "Không gian mạng"
+  },
+  {
+    "no": 628,
+    "word": "community",
+    "pos": "noun",
+    "example": "Rhode Island's Japanese community.",
+    "meaning": "Cộng động"
+  },
+  {
+    "no": 629,
+    "word": "edit",
+    "pos": "verb",
+    "example": "My volume was edited by J. Johnson.",
+    "meaning": "Biên tập"
+  },
+  {
+    "no": 630,
+    "word": "upload",
+    "pos": "verb",
+    "example": "You can upload your prepared text.",
+    "meaning": "Tải lên"
+  },
+  {
+    "no": 631,
+    "word": "profile",
+    "pos": "noun",
+    "example": "The man turned and she caught his profile.",
+    "meaning": "Hồ sơ"
+  },
+  {
+    "no": 632,
+    "word": "colosseum",
+    "pos": "noun",
+    "example": "The Octagon would hold four Roman colosseums.",
+    "meaning": "Đấu trường"
+  },
+  {
+    "no": 633,
+    "word": "airline",
+    "pos": "noun",
+    "example": "What airline did you fly with?",
+    "meaning": "Hãng hàng không"
+  },
+  {
+    "no": 634,
+    "word": "service",
+    "pos": "noun",
+    "example": "Millions are involved in voluntary service.",
+    "meaning": "Dich vụ"
+  },
+  {
+    "no": 635,
+    "word": "fooling",
+    "pos": "verb",
+    "example": "she had been fooling herself in thinking she could remain indifferent",
+    "meaning": "Lừa gạt"
+  },
+  {
+    "no": 636,
+    "word": "interrupt",
+    "pos": "verb",
+    "example": "The buzzer interrupted his thoughts.",
+    "meaning": "Làm gián đoạn"
+  },
+  {
+    "no": 637,
+    "word": "attachment",
+    "pos": "noun",
+    "example": "The food processor comes with a blender attachment.",
+    "meaning": "Tạp tin đính kèm"
+  },
+  {
+    "no": 638,
+    "word": "froze",
+    "pos": "verb",
+    "example": "He insisted on the consumption of fresh meat and to that end froze the blood of the game.",
+    "meaning": "Đóng băng"
+  },
+  {
+    "no": 639,
+    "word": "sender",
+    "pos": "noun",
+    "example": "Evidence submitted late will be returned to the sender.",
+    "meaning": "Người gửi"
+  },
+  {
+    "no": 640,
+    "word": "malware",
+    "pos": "noun",
+    "example": "That is why, in the coming weeks, we are going to present a communication on spam, spyware and malware.",
+    "meaning": "Phần mềm độc hại"
+  },
+  {
+    "no": 641,
+    "word": "trick",
+    "pos": "noun",
+    "example": "Buyers can be tricked by savvy sellers.",
+    "meaning": "Cú lừa"
+  },
+  {
+    "no": 642,
+    "word": "troubleshoot",
+    "pos": "verb",
+    "example": "They brought me in to troubleshoot - to go in, sort out the problem, and get out again.",
+    "meaning": "Gỡ rối"
+  },
+  {
+    "no": 643,
+    "word": "toolbar",
+    "pos": "noun",
+    "example": "A toolbar across the top of the page includes buttons with one-click access to other sites.",
+    "meaning": "Thanh công cụ"
+  },
+  {
+    "no": 644,
+    "word": "screen",
+    "pos": "noun",
+    "example": "Our television has a 19-inch screen.",
+    "meaning": "Màn hình"
+  },
+  {
+    "no": 645,
+    "word": "component",
+    "pos": "noun",
+    "example": "The factory supplies electrical components for cars.",
+    "meaning": "Thành phần"
+  },
+  {
+    "no": 646,
+    "word": "command",
+    "pos": "noun",
+    "example": "It's unlikely they'll obey your commands.",
+    "meaning": "Chỉ huy"
+  },
+  {
+    "no": 647,
+    "word": "monitor",
+    "pos": "noun",
+    "example": "Rosie was chosen to be monitor in class that day.",
+    "meaning": "Giám sát"
+  },
+  {
+    "no": 648,
+    "word": "touchpad",
+    "pos": "noun",
+    "example": "Touchpad is a special area on a laptop or other computer that you touch in order to move the cursor or give an instruction",
+    "meaning": "Bàn di chuyển chuột"
+  },
+  {
+    "no": 649,
+    "word": "pull-down menu",
+    "pos": "noun",
+    "example": "Pull-down menu is a list of instructions, especially on a computer screen, that is hidden until you open it",
+    "meaning": "Menu kéo xuống"
+  },
+  {
+    "no": 650,
+    "word": "cursor",
+    "pos": "noun",
+    "example": "You can move the cursor either by using the mouse or by using the arrow keys on the keyboard.",
+    "meaning": "Con trỏ"
+  },
+  {
+    "no": 651,
+    "word": "scroll",
+    "pos": "verb",
+    "example": "The wind scrolled back the uppermost layer of loose dust.",
+    "meaning": "Cuộn"
+  },
+  {
+    "no": 652,
+    "word": "icon",
+    "pos": "noun",
+    "example": "Icon is a small picture or symbol on a computer screen that you point to and click on (= press) with a mouse to give the computer an instruction.",
+    "meaning": "Biểu tượng"
+  },
+  {
+    "no": 653,
+    "word": "document",
+    "pos": "noun",
+    "example": "The photographer spent years documenting the lives of miners.",
+    "meaning": "Tài liệu"
+  },
+  {
+    "no": 654,
+    "word": "scanner",
+    "pos": "noun",
+    "example": "An MRI scanner makes images of the brain, spinal cord, and other organs.",
+    "meaning": "Máy quét"
+  },
+  {
+    "no": 655,
+    "word": "wiper",
+    "pos": "noun",
+    "example": "One of our wipers is stuck.",
+    "meaning": "Khăn lau"
+  },
+  {
+    "no": 656,
+    "word": "windshield",
+    "pos": "noun",
+    "example": "The joint errors in the motor windshield glass curve-tracking.",
+    "meaning": "Kính chắn gió"
+  },
+  {
+    "no": 657,
+    "word": "salon",
+    "pos": "noun",
+    "example": "Student hairdressing salons and catering restaurants are both cases in point.",
+    "meaning": "Thẩm mỹ viện"
+  },
+  {
+    "no": 658,
+    "word": "manicure",
+    "pos": "noun",
+    "example": "You could help me style my hair, manicure my nails.",
+    "meaning": "Cắt móng tay"
+  },
+  {
+    "no": 659,
+    "word": "crash",
+    "pos": "verb",
+    "example": "The stolen car she was riding in crashed into a tree.",
+    "meaning": "Làm bể"
+  },
+  {
+    "no": 660,
+    "word": "feature",
+    "pos": "noun",
+    "example": "Safety features like dual air bags.",
+    "meaning": "Đặc tính"
+  },
+  {
+    "no": 661,
+    "word": "joystick",
+    "pos": "noun",
+    "example": "He moves a joystick to control the robotic arm.",
+    "meaning": "Cần điều khiển"
+  },
+  {
+    "no": 662,
+    "word": "tablet",
+    "pos": "noun",
+    "example": "This tablet PC converts into a smoothly working notebook with a keyboard addition.",
+    "meaning": "Máy tính bảng"
+  },
+  {
+    "no": 663,
+    "word": "controller",
+    "pos": "noun",
+    "example": "The assisted braking controller is integrated into the dash.",
+    "meaning": "Người/máy điều khiển"
+  },
+  {
+    "no": 664,
+    "word": "cost",
+    "pos": "verb",
+    "example": "Each issue of the magazine costs $2.25.",
+    "meaning": "Giá cả"
+  },
+  {
+    "no": 665,
+    "word": "specific",
+    "pos": "adj",
+    "example": "Increasing the electricity supply only until it met specific development needs.",
+    "meaning": "Riêng biệt"
+  },
+  {
+    "no": 666,
+    "word": "content",
+    "pos": "noun",
+    "example": "She unscrewed the top of the flask and drank the contents.",
+    "meaning": "Nội dung"
+  },
+  {
+    "no": 667,
+    "word": "surf",
+    "pos": "verb",
+    "example": "He spends a lot of time surfing the internet.",
+    "meaning": "Lướt"
+  },
+  {
+    "no": 668,
+    "word": "post",
+    "pos": "verb",
+    "example": "The exam results were posted this morning.",
+    "meaning": "Đăng bài"
+  },
+  {
+    "no": 669,
+    "word": "networking",
+    "pos": "noun",
+    "example": "The demand for wireless networking is increasing rapidly.",
+    "meaning": "Mạng lưới"
+  },
+  {
+    "no": 670,
+    "word": "application",
+    "pos": "noun",
+    "example": "I've sent off applications for four different jobs.",
+    "meaning": "Ứng dụng"
+  },
+  {
+    "no": 671,
+    "word": "participate",
+    "pos": "verb",
+    "example": "She never participates in any of our discussions, does she?",
+    "meaning": "Tham gia"
+  },
+  {
+    "no": 672,
+    "word": "impact",
+    "pos": "noun",
+    "example": "The impact of the crash reduced the car to a third of its original length.",
+    "meaning": "Sự đụng chạm"
+  },
+  {
+    "no": 673,
+    "word": "identify",
+    "pos": "verb",
+    "example": "The contact would identify himself simply as Cobra.",
+    "meaning": "Nhận diện"
+  },
+  {
+    "no": 674,
+    "word": "accuse",
+    "pos": "verb",
+    "example": "He was accused of murdering his wife's lover.",
+    "meaning": "Buộc tội"
+  },
+  {
+    "no": 675,
+    "word": "steal",
+    "pos": "verb",
+    "example": "She admitted stealing the money from her employers.",
+    "meaning": "Lấy trộm"
+  },
+  {
+    "no": 676,
+    "word": "store",
+    "pos": "noun",
+    "example": "After the grocery store I took a left.",
+    "meaning": "Cửa hàng"
+  },
+  {
+    "no": 677,
+    "word": "pretend",
+    "pos": "verb",
+    "example": "She turned the pages and pretended to read.",
+    "meaning": "Giả vờ"
+  },
+  {
+    "no": 678,
+    "word": "criminal",
+    "pos": "noun",
+    "example": "These men are dangerous criminals.",
+    "meaning": "Tội phạm"
+  },
+  {
+    "no": 679,
+    "word": "prevent",
+    "pos": "verb",
+    "example": "Action must be taken to prevent further accidents.",
+    "meaning": "Ngăn chặn"
+  },
+  {
+    "no": 680,
+    "word": "battle",
+    "pos": "noun",
+    "example": "Her only brother was killed in battle.",
+    "meaning": "Trận chiến"
+  },
+  {
+    "no": 681,
+    "word": "hacker",
+    "pos": "noun",
+    "example": "\"Bots\" can even allow hackers to take over systems.",
+    "meaning": "Tin tặc"
+  },
+  {
+    "no": 682,
+    "word": "epidemic",
+    "pos": "noun",
+    "example": "Crime and poverty are epidemic in the city.",
+    "meaning": "Bệnh dịch"
+  },
+  {
+    "no": 683,
+    "word": "proportion",
+    "pos": "noun",
+    "example": "Children make up a large proportion of the world's population.",
+    "meaning": "Tỉ lệ"
+  },
+  {
+    "no": 684,
+    "word": "damage",
+    "pos": "noun",
+    "example": "She was awarded $284,000 in damages.",
+    "meaning": "Thiệt hại"
+  },
+  {
+    "no": 685,
+    "word": "communicate",
+    "pos": "verb",
+    "example": "The prisoner was forbidden to communicate with his family.",
+    "meaning": "Giao tiếp"
+  },
+  {
+    "no": 686,
+    "word": "exchange",
+    "pos": "verb",
+    "example": "We exchanged addresses.",
+    "meaning": "Đổi chác"
+  },
+  {
+    "no": 687,
+    "word": "change",
+    "pos": "verb",
+    "example": "I almost didn't recognize her - she'd changed so much.",
+    "meaning": "Thay đổi"
+  },
+  {
+    "no": 688,
+    "word": "criticize",
+    "pos": "verb",
+    "example": "States criticized the failure to provide an adequate and permanent compensation.",
+    "meaning": "Chỉ trích"
+  },
+  {
+    "no": 689,
+    "word": "commit",
+    "pos": "verb",
+    "example": "he committed an uncharacteristic error",
+    "meaning": "Cam kết"
+  },
+  {
+    "no": 690,
+    "word": "suicide",
+    "pos": "noun",
+    "example": "Many suicides occur in prisons",
+    "meaning": "Tự sát"
+  },
+  {
+    "no": 691,
+    "word": "spread",
+    "pos": "noun",
+    "example": "Warmer temperatures could help reduce the spread of the disease.",
+    "meaning": "Sự lây lan"
+  },
+  {
+    "no": 692,
+    "word": "Anti-virus",
+    "pos": "adj",
+    "example": "Anti-virus companies have been tracking the virus",
+    "meaning": "Chống vi-rút"
+  },
+  {
+    "no": 693,
+    "word": "instant",
+    "pos": "adj",
+    "example": "He offense justified instant dismissal.",
+    "meaning": "Tức thì"
+  },
+  {
+    "no": 694,
+    "word": "ethic",
+    "pos": "noun",
+    "example": "The puritan ethic was being replaced by the hedonist ethic.",
+    "meaning": "Đạo đức"
+  },
+  {
+    "no": 695,
+    "word": "value",
+    "pos": "noun",
+    "example": "Your support is of great value.",
+    "meaning": "Giá trị"
+  },
+  {
+    "no": 696,
+    "word": "moral",
+    "pos": "noun",
+    "example": "The moral of this story was that one must see the beauty in what one has.",
+    "meaning": "Luân lý"
+  },
+  {
+    "no": 697,
+    "word": "dilemma",
+    "pos": "noun",
+    "example": "the people often face the dilemma of feeding themselves or their cattle.",
+    "meaning": "Tình huống khó xử"
+  },
+  {
+    "no": 698,
+    "word": "gear",
+    "pos": "noun",
+    "example": "She wears all the latest gear.",
+    "meaning": "Đồ dùng, hợp số"
+  },
+  {
+    "no": 699,
+    "word": "windbreaker",
+    "pos": "noun",
+    "example": "Windbreaker is a jacket made from a material that protects you from the wind.",
+    "meaning": "Áo gió"
+  },
+  {
+    "no": 700,
+    "word": "invoice",
+    "pos": "noun",
+    "example": "Invoices must be submitted by the 24th of every month.",
+    "meaning": "Hóa đơn"
+  },
+  {
+    "no": 701,
+    "word": "sirloin",
+    "pos": "noun",
+    "example": "Sirloin is the best meat from the lower back of a cow.",
+    "meaning": "Thịt thăn"
+  },
+  {
+    "no": 702,
+    "word": "sparkling",
+    "pos": "adj",
+    "example": "Champagne is a sparkling wine.",
+    "meaning": "Lung linh"
+  },
+  {
+    "no": 703,
+    "word": "ridiculous",
+    "pos": "adj",
+    "example": "When you realize how ridiculous these scenarios are, you will have to laugh.",
+    "meaning": "Nực cười"
+  },
+  {
+    "no": 704,
+    "word": "split",
+    "pos": "verb",
+    "example": "He ice cracked and heaved and split.",
+    "meaning": "Tách ra"
+  },
+  {
+    "no": 705,
+    "word": "suppose",
+    "pos": "verb",
+    "example": "I suppose I got there about half past eleven.",
+    "meaning": "Giả sử"
+  },
+  {
+    "no": 706,
+    "word": "owner",
+    "pos": "noun",
+    "example": "We still haven't found the dog's owner.",
+    "meaning": "Chủ nhân"
+  },
+  {
+    "no": 707,
+    "word": "bucket",
+    "pos": "noun",
+    "example": "Armed with a bucket and a mop, I started washing the floor.",
+    "meaning": "Thùng/gàu múc nước"
+  },
+  {
+    "no": 708,
+    "word": "coworker",
+    "pos": "noun",
+    "example": "Her strong work ethic and high standards have garnered respect and support from co-workers and employees alike.",
+    "meaning": "Đồng nghiệp"
+  },
+  {
+    "no": 709,
+    "word": "clerk",
+    "pos": "noun",
+    "example": "The clerk inserted the bank's master key in the lower lock.",
+    "meaning": "Nhân viên bán hàng"
+  },
+  {
+    "no": 710,
+    "word": "dessert",
+    "pos": "noun",
+    "example": "what's for dessert?",
+    "meaning": "Món tráng miệng"
+  },
+  {
+    "no": 711,
+    "word": "absolutely",
+    "pos": "adv",
+    "example": "You're absolutely right.",
+    "meaning": "Chắc chắn"
+  },
+  {
+    "no": 712,
+    "word": "charge",
+    "pos": "verb",
+    "example": "The bank charged commission to change my traveller's cheques.",
+    "meaning": "Tính phí"
+  },
+  {
+    "no": 713,
+    "word": "undercharge",
+    "pos": "verb",
+    "example": "The retailer has been undercharged and actually owes the supplier more money.",
+    "meaning": "Phụ phí"
+  },
+  {
+    "no": 714,
+    "word": "possessive",
+    "pos": "adj",
+    "example": "She was possessive of our eldest son.",
+    "meaning": "Sở hữu"
+  },
+  {
+    "no": 715,
+    "word": "suitcase",
+    "pos": "noun",
+    "example": "Have you packed/unpacked your suitcase yet?",
+    "meaning": "Va li"
+  },
+  {
+    "no": 716,
+    "word": "coat",
+    "pos": "noun",
+    "example": "We need a coat hook on the back of this door.",
+    "meaning": "Áo choàng ngoài"
+  },
+  {
+    "no": 717,
+    "word": "concert",
+    "pos": "noun",
+    "example": "I'm playing in a concert at the church hall next weekend.",
+    "meaning": "Buổi hòa nhạc"
+  },
+  {
+    "no": 718,
+    "word": "tattoo",
+    "pos": "noun",
+    "example": "A military tattoo takes place with clockwork precision.",
+    "meaning": "Hình xăm"
+  },
+  {
+    "no": 719,
+    "word": "pierce",
+    "pos": "verb",
+    "example": "A splinter had pierced the skin.",
+    "meaning": "khoan"
+  },
+  {
+    "no": 720,
+    "word": "dye",
+    "pos": "verb",
+    "example": "I dyed my hair blond.",
+    "meaning": "Nhuộm"
+  },
+  {
+    "no": 721,
+    "word": "convince",
+    "pos": "verb",
+    "example": "You couldn't convince him that a floppy disk was as good as a manuscript.",
+    "meaning": "Thuyết phục"
+  },
+  {
+    "no": 722,
+    "word": "prefer",
+    "pos": "verb",
+    "example": "Val would presumably prefer that you didn't get arrested.",
+    "meaning": "Thích hơn"
+  },
+  {
+    "no": 723,
+    "word": "double standard",
+    "pos": "noun",
+    "example": "The prolonged consideration of the issue represented a double standard.",
+    "meaning": "Tiêu chuẩn kép"
+  },
+  {
+    "no": 724,
+    "word": "sexist",
+    "pos": "noun",
+    "example": "I want to make it clear that I'm certainly not a sexist.",
+    "meaning": "Phân biệt giới tính"
+  },
+  {
+    "no": 725,
+    "word": "treat",
+    "pos": "verb",
+    "example": "He had been brutally treated.",
+    "meaning": "Đối xử"
+  },
+  {
+    "no": 726,
+    "word": "modesty",
+    "pos": "noun",
+    "example": "With typical modesty he insisted on sharing the credit with others.",
+    "meaning": "Khiêm tốn"
+  },
+  {
+    "no": 727,
+    "word": "measure",
+    "pos": "verb",
+    "example": "The amount of water collected is measured in pints.",
+    "meaning": "Đo lường"
+  },
+  {
+    "no": 728,
+    "word": "attitude",
+    "pos": "noun",
+    "example": "Being competitive is an attitude of mind.",
+    "meaning": "Thái độ"
+  },
+  {
+    "no": 729,
+    "word": "kindness",
+    "pos": "noun",
+    "example": "There's no limit to her kindness.",
+    "meaning": "Lòng tốt"
+  },
+  {
+    "no": 730,
+    "word": "honesty",
+    "pos": "noun",
+    "example": "It was not, in all honesty, an auspicious debut.",
+    "meaning": "Lòng trung thực"
+  },
+  {
+    "no": 731,
+    "word": "homeless",
+    "pos": "adj",
+    "example": "Accommodation needs to be found for thousands of homeless families.",
+    "meaning": "Người vô gia cư"
+  },
+  {
+    "no": 732,
+    "word": "trash",
+    "pos": "noun",
+    "example": "There's nothing but trash on TV tonight.",
+    "meaning": "Rác"
+  },
+  {
+    "no": 733,
+    "word": "bin",
+    "pos": "noun",
+    "example": "Do you want this or shall I throw it in the bin?",
+    "meaning": "Thùng rác"
+  },
+  {
+    "no": 734,
+    "word": "recyclable",
+    "pos": "adj",
+    "example": "The containers are recyclable.",
+    "meaning": "Có thể tái chế"
+  },
+  {
+    "no": 735,
+    "word": "doubt",
+    "pos": "verb",
+    "example": "I doubt my ability to do the job.",
+    "meaning": "Nghi ngờ"
+  },
+  {
+    "no": 736,
+    "word": "pray",
+    "pos": "verb",
+    "example": "She knelt and prayed silently.",
+    "meaning": "Cầu nguyện"
+  },
+  {
+    "no": 737,
+    "word": "wrap",
+    "pos": "verb",
+    "example": "Leonora wrapped herself in a large white bath towel.",
+    "meaning": "Bọc lại"
+  },
+  {
+    "no": 738,
+    "word": "wad",
+    "pos": "noun",
+    "example": "She used a wad (= a mass) of tissues to wipe away the blood.",
+    "meaning": "Một xấp"
+  },
+  {
+    "no": 739,
+    "word": "belong",
+    "pos": "verb",
+    "example": "The vehicle did not belong to him.",
+    "meaning": "Thuộc về"
+  },
+  {
+    "no": 740,
+    "word": "reward",
+    "pos": "noun",
+    "example": "He's reaping the rewards of his hard work and perseverance.",
+    "meaning": "Phần thưởng"
+  },
+  {
+    "no": 741,
+    "word": "risk",
+    "pos": "verb",
+    "example": "He risked his life to save his dog.",
+    "meaning": "Liều mạng"
+  },
+  {
+    "no": 742,
+    "word": "urban",
+    "pos": "adj",
+    "example": "The council is committed to a programme of urban regeneration.",
+    "meaning": "Thuộc về thành thị"
+  },
+  {
+    "no": 743,
+    "word": "platform",
+    "pos": "noun",
+    "example": "The next train for Aberdeen will depart from platform 9.",
+    "meaning": "Sân ga xe lửa"
+  },
+  {
+    "no": 744,
+    "word": "Track=rail",
+    "pos": "noun",
+    "example": "Passengers are requested not to walk across the tracks.",
+    "meaning": "Đường ray xe lửa"
+  },
+  {
+    "no": 745,
+    "word": "jump",
+    "pos": "verb",
+    "example": "The cat jumped off his lap.",
+    "meaning": "Nhảy"
+  },
+  {
+    "no": 746,
+    "word": "fellow",
+    "pos": "noun",
+    "example": "He was an extremely obliging fellow.",
+    "meaning": "Đồng đội"
+  },
+  {
+    "no": 747,
+    "word": "suffer",
+    "pos": "verb",
+    "example": "He'd suffered intense pain.",
+    "meaning": "Cam chịu"
+  },
+  {
+    "no": 748,
+    "word": "seizure",
+    "pos": "noun",
+    "example": "The patient had a seizure.",
+    "meaning": "Co giật"
+  },
+  {
+    "no": 749,
+    "word": "roll",
+    "pos": "verb",
+    "example": "She rolled the ball across the floor.",
+    "meaning": "Cuộn"
+  },
+  {
+    "no": 750,
+    "word": "gap",
+    "pos": "noun",
+    "example": "He came through the gap in the hedge.",
+    "meaning": "Lỗ trống"
+  },
+  {
+    "no": 751,
+    "word": "cover",
+    "pos": "verb",
+    "example": "She covered her face with a pillow.",
+    "meaning": "Bao phủ"
+  },
+  {
+    "no": 752,
+    "word": "survive",
+    "pos": "verb",
+    "example": "She had to work day and night and survive on two hours' sleep.",
+    "meaning": "Sống sót"
+  },
+  {
+    "no": 753,
+    "word": "spectacular",
+    "pos": "noun",
+    "example": "Her efforts were a spectacular failure.",
+    "meaning": "Đẹp mắt"
+  },
+  {
+    "no": 754,
+    "word": "screener",
+    "pos": "noun",
+    "example": "A screener assessed the presence of characteristic psychotic symptoms.",
+    "meaning": "Người sàn lọc"
+  },
+  {
+    "no": 755,
+    "word": "display",
+    "pos": "noun",
+    "example": "There's an Egyptian art collection on display (= being shown) at the museum at the moment.",
+    "meaning": "Sự trưng bày"
+  },
+  {
+    "no": 756,
+    "word": "agent",
+    "pos": "noun",
+    "example": "In the event of illness, a durable power of attorney enabled her nephew to act as her agent.",
+    "meaning": "Đặc vụ"
+  },
+  {
+    "no": 757,
+    "word": "hand",
+    "pos": "verb",
+    "example": "I handed the trowel back to him",
+    "meaning": "Trao tay"
+  },
+  {
+    "no": 758,
+    "word": "announcement",
+    "pos": "noun",
+    "example": "He was shaken by her announcement.",
+    "meaning": "Thông báo"
+  },
+  {
+    "no": 759,
+    "word": "forward",
+    "pos": "adv",
+    "example": "He started up the engine and the car moved forward.",
+    "meaning": "Ở phía trước"
+  },
+  {
+    "no": 760,
+    "word": "inspect",
+    "pos": "verb",
+    "example": "They were inspecting my outside paintwork for cracks and flaws.",
+    "meaning": "Quan sát"
+  },
+  {
+    "no": 761,
+    "word": "baggage",
+    "pos": "noun",
+    "example": "The party jettisoned its traditional ideological baggage.",
+    "meaning": "Hành lý"
+  },
+  {
+    "no": 762,
+    "word": "baggage tage",
+    "pos": "other",
+    "example": "",
+    "meaning": "Thẻ hành lý"
+  },
+  {
+    "no": 763,
+    "word": "en route",
+    "pos": "adv",
+    "example": "I stopped en route to the party and got some wine.",
+    "meaning": "Trên đường tới"
+  },
+  {
+    "no": 764,
+    "word": "ahead",
+    "pos": "adv",
+    "example": "He was striding ahead toward the stream.",
+    "meaning": "Đi trước"
+  },
+  {
+    "no": 765,
+    "word": "blind",
+    "pos": "adj",
+    "example": "She suffered from glaucoma, which has left her completely blind.",
+    "meaning": "Mù"
+  },
+  {
+    "no": 766,
+    "word": "cross",
+    "pos": "verb",
+    "example": "We crossed over the bridge.",
+    "meaning": "Đi ngang qua"
+  },
+  {
+    "no": 767,
+    "word": "dress",
+    "pos": "verb",
+    "example": "I'll go and get dressed.",
+    "meaning": "Mặc đồ"
+  },
+  {
+    "no": 768,
+    "word": "Department store dressing room",
+    "pos": "other",
+    "example": "",
+    "meaning": "Phòng thử đồ ở cửa hàng"
+  },
+  {
+    "no": 769,
+    "word": "merchant",
+    "pos": "noun",
+    "example": "Experienced merchants said that the fee structure for accepting cards is confusing.",
+    "meaning": "Thương gia"
+  },
+  {
+    "no": 770,
+    "word": "package",
+    "pos": "noun",
+    "example": "The courier has just delivered a package for you.",
+    "meaning": "Kiện hàng"
+  }
+];
+    const ITEMS_PER_PAGE = 60;
+
+    // State
+    let state = {
+      search: "",
+      pos: "all",
+      letter: "all",
+      status: "all",
+      sort: "no-asc",
+      view: "grid", // "grid" | "table"
+      page: 1,
+      bookmarks: JSON.parse(localStorage.getItem("tonghop_vocab_bookmarks") || "[]"),
+      learned: JSON.parse(localStorage.getItem("tonghop_vocab_learned") || "[]"),
+      theme: localStorage.getItem("tonghop_vocab_theme") || "light"
+    };
+
+    let fcList = [...VOCAB_DATA];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let activeDetailItem = null;
+
+    // Apply initial theme
+    if (state.theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("themeToggleBtn").textContent = "☀️ Giao diện sáng";
+    }
+
+    // Text-to-Speech
+    function speakText(text) {
+      if (!text) return;
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt của bạn không hỗ trợ đọc văn bản tự động.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Escape HTML & Highlight match
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query.trim()) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(`(${escapedQuery})`, "gi");
+      return safe.replace(regex, "<mark>$1</mark>");
+    }
+
+    // Build Alphabet Bar
+    function buildAlphabetBar() {
+      const bar = document.getElementById("alphabetBar");
+      const availableLetters = new Set(
+        VOCAB_DATA.filter(item => item.word).map(item => item.word.trim()[0].toUpperCase())
+      );
+      const letters = ["ALL", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+      bar.innerHTML = letters.map(l => {
+        const val = l === "ALL" ? "all" : l;
+        const disabled = l !== "ALL" && !availableLetters.has(l) ? "disabled" : "";
+        const active = state.letter === val ? "active" : "";
+        return `<button class="alpha-btn ${active}" data-letter="${val}" ${disabled}>${l === "ALL" ? "Tất cả" : l}</button>`;
+      }).join("");
+
+      bar.querySelectorAll(".alpha-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          state.letter = btn.dataset.letter;
+          state.page = 1;
+          buildAlphabetBar();
+          render();
+        });
+      });
+    }
+
+    // Update POS Chip Counts
+    function updateChipCounts() {
+      const counts = { all: VOCAB_DATA.length };
+      VOCAB_DATA.forEach(item => {
+        counts[item.pos] = (counts[item.pos] || 0) + 1;
+      });
+      document.querySelectorAll("#posChips .chip").forEach(chip => {
+        const pos = chip.dataset.pos;
+        const labelMap = {
+          all: "Tất cả",
+          noun: "noun (Danh từ)",
+          verb: "verb (Động từ)",
+          adj: "adj (Tính từ)",
+          adv: "adv (Trạng từ)",
+          phrase: "phrase (Cụm từ)",
+          idiom: "idiom (Thành ngữ)",
+          prep: "prep (Giới từ)"
+        };
+        chip.textContent = `${labelMap[pos] || pos} (${counts[pos] || 0})`;
+      });
+    }
+
+    // Filter & Sort Data
+    function getFilteredData() {
+      const q = state.search.trim().toLowerCase();
+      let list = VOCAB_DATA.filter(item => {
+        if (state.pos !== "all" && item.pos !== state.pos) return false;
+        if (state.letter !== "all") {
+          const firstChar = (item.word || "").trim()[0]?.toUpperCase();
+          if (firstChar !== state.letter) return false;
+        }
+        if (state.status === "bookmarked" && !state.bookmarks.includes(item.no)) return false;
+        if (state.status === "learned" && !state.learned.includes(item.no)) return false;
+        if (state.status === "unlearned" && state.learned.includes(item.no)) return false;
+        if (q) {
+          const inWord = (item.word || "").toLowerCase().includes(q);
+          const inMeaning = (item.meaning || "").toLowerCase().includes(q);
+          const inExample = (item.example || "").toLowerCase().includes(q);
+          const inNo = String(item.no) === q;
+          return inWord || inMeaning || inExample || inNo;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "alpha-asc") return a.word.localeCompare(b.word);
+        if (state.sort === "alpha-desc") return b.word.localeCompare(a.word);
+        return a.no - b.no;
+      });
+
+      return list;
+    }
+
+    // Toggle Bookmark / Learned
+    function toggleBookmark(no) {
+      if (state.bookmarks.includes(no)) {
+        state.bookmarks = state.bookmarks.filter(id => id !== no);
+      } else {
+        state.bookmarks.push(no);
+      }
+      localStorage.setItem("tonghop_vocab_bookmarks", JSON.stringify(state.bookmarks));
+      render();
+    }
+
+    function toggleLearned(no) {
+      if (state.learned.includes(no)) {
+        state.learned = state.learned.filter(id => id !== no);
+      } else {
+        state.learned.push(no);
+      }
+      localStorage.setItem("tonghop_vocab_learned", JSON.stringify(state.learned));
+      render();
+    }
+
+    // Open Detail Modal
+    function openDetail(no) {
+      const item = VOCAB_DATA.find(x => x.no === no);
+      if (!item) return;
+      activeDetailItem = item;
+      document.getElementById("detailNo").textContent = `Mục từ #${item.no}`;
+      document.getElementById("detailWord").textContent = item.word;
+      const posEl = document.getElementById("detailPos");
+      posEl.textContent = item.pos;
+      posEl.className = `pos-badge pos-${item.pos}`;
+      document.getElementById("detailMeaning").textContent = item.meaning;
+      document.getElementById("detailExample").textContent = item.example || "(Chưa có câu ví dụ)";
+
+      const isBookmarked = state.bookmarks.includes(item.no);
+      const isLearned = state.learned.includes(item.no);
+      document.getElementById("detailBookmarkBtn").textContent = isBookmarked ? "★ Bỏ lưu từ" : "☆ Lưu từ";
+      document.getElementById("detailLearnedBtn").textContent = isLearned ? "✅ Đã thuộc (Bỏ đánh dấu)" : "✅ Đánh dấu đã thuộc";
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    // Pagination Render
+    function renderPagination(totalItems) {
+      const bar = document.getElementById("paginationBar");
+      const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+      if (totalPages <= 1) {
+        bar.innerHTML = "";
+        return;
+      }
+
+      let html = `<button class="page-btn" ${state.page === 1 ? "disabled" : ""} onclick="goToPage(${state.page - 1})">← Trước</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || (p >= state.page - 2 && p <= state.page + 2)) {
+          html += `<button class="page-btn ${p === state.page ? "active" : ""}" onclick="goToPage(${p})">${p}</button>`;
+        } else if (p === state.page - 3 || p === state.page + 3) {
+          html += `<span style="color: var(--text-muted); padding: 0 0.25rem;">...</span>`;
+        }
+      }
+      html += `<button class="page-btn" ${state.page === totalPages ? "disabled" : ""} onclick="goToPage(${state.page + 1})">Sau →</button>`;
+      bar.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      state.page = page;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Render Main UI
+    function render() {
+      const fullList = getFilteredData();
+      const totalPages = Math.max(1, Math.ceil(fullList.length / ITEMS_PER_PAGE));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const startIdx = (state.page - 1) * ITEMS_PER_PAGE;
+      const list = fullList.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      const grid = document.getElementById("cardGrid");
+      const tbody = document.getElementById("tableBody");
+      const tableWrapper = document.getElementById("tableWrapper");
+      const emptyState = document.getElementById("emptyState");
+
+      document.getElementById("resultCount").textContent = `Hiển thị ${fullList.length} / ${VOCAB_DATA.length} từ`;
+      document.getElementById("progressCount").textContent = `Đã thuộc: ${state.learned.length}/${VOCAB_DATA.length}`;
+      document.getElementById("clearSearchBtn").style.display = state.search ? "block" : "none";
+
+      if (fullList.length === 0) {
+        grid.style.display = "none";
+        tableWrapper.style.display = "none";
+        document.getElementById("paginationBar").innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+
+      if (state.view === "grid") {
+        grid.style.display = "grid";
+        tableWrapper.style.display = "none";
+        grid.innerHTML = list.map(item => {
+          const isBookmarked = state.bookmarks.includes(item.no);
+          const isLearned = state.learned.includes(item.no);
+          const safeWordJs = escapeHtml(item.word).replace(/'/g, "\\'");
+          const safeExJs = escapeHtml(item.example).replace(/'/g, "\\'");
+          return `
+            <article class="word-card ${isLearned ? "learned" : ""}">
+              <div>
+                <div class="card-top">
+                  <div class="word-title-group">
+                    <span class="word-no">#${item.no}</span>
+                    <span class="word-text" onclick="openDetail(${item.no})">${highlightText(item.word, state.search)}</span>
+                    <span class="pos-badge pos-${item.pos}">${item.pos}</span>
+                  </div>
+                  <div class="card-actions">
+                    <button class="icon-btn" onclick="speakText('${safeWordJs}')" title="Phát âm từ">🔊</button>
+                    <button class="icon-btn ${isBookmarked ? "bookmarked" : ""}" onclick="toggleBookmark(${item.no})" title="Lưu từ yêu thích">${isBookmarked ? "★" : "☆"}</button>
+                    <button class="icon-btn learned-btn ${isLearned ? "active" : ""}" onclick="toggleLearned(${item.no})" title="Đánh dấu đã thuộc">✓</button>
+                  </div>
+                </div>
+                <div class="meaning-box">${highlightText(item.meaning, state.search)}</div>
+              </div>
+              ${item.example ? `
+              <div class="example-box">
+                <span class="example-text">“${highlightText(item.example, state.search)}”</span>
+                <button class="speak-mini" onclick="speakText('${safeExJs}')" title="Đọc câu ví dụ">🔊</button>
+              </div>` : ""}
+            </article>
+          `;
+        }).join("");
+      } else {
+        grid.style.display = "none";
+        tableWrapper.style.display = "block";
+        tbody.innerHTML = list.map(item => {
+          const isBookmarked = state.bookmarks.includes(item.no);
+          const isLearned = state.learned.includes(item.no);
+          const safeWordJs = escapeHtml(item.word).replace(/'/g, "\\'");
+          const safeExJs = escapeHtml(item.example).replace(/'/g, "\\'");
+          return `
+            <tr>
+              <td><strong>#${item.no}</strong></td>
+              <td>
+                <span class="word-text" style="font-size: 1.05rem;" onclick="openDetail(${item.no})">${highlightText(item.word, state.search)}</span>
+                <button class="speak-mini" onclick="speakText('${safeWordJs}')" title="Phát âm">🔊</button>
+              </td>
+              <td><span class="pos-badge pos-${item.pos}">${item.pos}</span></td>
+              <td><strong>${highlightText(item.meaning, state.search)}</strong></td>
+              <td>
+                ${item.example ? `
+                <span style="font-style: italic; color: var(--text-secondary);">${highlightText(item.example, state.search)}</span>
+                <button class="speak-mini" onclick="speakText('${safeExJs}')" title="Đọc ví dụ">🔊</button>
+                ` : '<span style="color: var(--text-muted);">—</span>'}
+              </td>
+              <td>
+                <div class="card-actions">
+                  <button class="icon-btn ${isBookmarked ? "bookmarked" : ""}" onclick="toggleBookmark(${item.no})" title="Lưu từ">${isBookmarked ? "★" : "☆"}</button>
+                  <button class="icon-btn learned-btn ${isLearned ? "active" : ""}" onclick="toggleLearned(${item.no})" title="Đã thuộc">✓</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      renderPagination(fullList.length);
+    }
+
+    // Flashcard Functions
+    function renderFlashcard() {
+      if (fcList.length === 0) return;
+      const item = fcList[fcIndex];
+      document.getElementById("fcCounter").textContent = `Thẻ ${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById("fcWord").textContent = item.word;
+      const posEl = document.getElementById("fcPos");
+      posEl.textContent = item.pos;
+      posEl.className = `pos-badge pos-${item.pos}`;
+      document.getElementById("fcMeaning").textContent = item.meaning;
+      document.getElementById("fcExample").textContent = item.example ? `"${item.example}"` : "";
+
+      document.getElementById("fcFront").style.display = fcFlipped ? "none" : "block";
+      document.getElementById("fcBack").style.display = fcFlipped ? "block" : "none";
+    }
+
+    // Event Listeners
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      state.search = "";
+      state.page = 1;
+      document.getElementById("searchInput").value = "";
+      render();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", e => {
+      state.status = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      state.page = 1;
+      render();
+    });
+
+    document.querySelectorAll("#posChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#posChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.pos = chip.dataset.pos;
+        state.page = 1;
+        render();
+      });
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.search = "";
+      state.pos = "all";
+      state.letter = "all";
+      state.status = "all";
+      state.sort = "no-asc";
+      state.page = 1;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("statusFilter").value = "all";
+      document.getElementById("sortSelect").value = "no-asc";
+      document.querySelectorAll("#posChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.pos === "all");
+      });
+      buildAlphabetBar();
+      render();
+    });
+
+    document.getElementById("toggleViewBtn").addEventListener("click", e => {
+      state.view = state.view === "grid" ? "table" : "grid";
+      e.target.textContent = state.view === "grid" ? "📋 Dạng Bảng" : "🗂️ Dạng Thẻ";
+      render();
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", e => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem("tonghop_vocab_theme", state.theme);
+      if (state.theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        e.target.textContent = "☀️ Giao diện sáng";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        e.target.textContent = "🌙 Giao diện tối";
+      }
+    });
+
+    // Flashcard Events
+    document.getElementById("openFlashcardBtn").addEventListener("click", () => {
+      const filtered = getFilteredData();
+      fcList = filtered.length > 0 ? [...filtered] : [...VOCAB_DATA];
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      document.getElementById("flashcardModal").classList.add("open");
+    });
+
+    document.getElementById("closeFlashcardBtn").addEventListener("click", () => {
+      document.getElementById("flashcardModal").classList.remove("open");
+    });
+
+    document.getElementById("fcCard").addEventListener("click", e => {
+      if (e.target.id === "fcSpeakBtn") return;
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcSpeakBtn").addEventListener("click", e => {
+      e.stopPropagation();
+      speakText(fcList[fcIndex].word);
+    });
+
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % fcList.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      for (let i = fcList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    // Detail Modal Events
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("detailSpeakWord").addEventListener("click", () => {
+      if (activeDetailItem) speakText(activeDetailItem.word);
+    });
+
+    document.getElementById("detailSpeakExample").addEventListener("click", () => {
+      if (activeDetailItem) speakText(activeDetailItem.example);
+    });
+
+    document.getElementById("detailBookmarkBtn").addEventListener("click", () => {
+      if (activeDetailItem) {
+        toggleBookmark(activeDetailItem.no);
+        openDetail(activeDetailItem.no);
+      }
+    });
+
+    document.getElementById("detailLearnedBtn").addEventListener("click", () => {
+      if (activeDetailItem) {
+        toggleLearned(activeDetailItem.no);
+        openDetail(activeDetailItem.no);
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      const fcOpen = document.getElementById("flashcardModal").classList.contains("open");
+      const detailOpen = document.getElementById("detailModal").classList.contains("open");
+      if (e.key === "Escape") {
+        document.getElementById("flashcardModal").classList.remove("open");
+        document.getElementById("detailModal").classList.remove("open");
+      } else if (fcOpen) {
+        if (e.code === "Space") {
+          e.preventDefault();
+          fcFlipped = !fcFlipped;
+          renderFlashcard();
+        } else if (e.key === "ArrowRight") {
+          fcIndex = (fcIndex + 1) % fcList.length;
+          fcFlipped = false;
+          renderFlashcard();
+        } else if (e.key === "ArrowLeft") {
+          fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+          fcFlipped = false;
+          renderFlashcard();
+        }
+      } else if (!detailOpen && e.key === "/" && document.activeElement.id !== "searchInput") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    });
+
+    // Close modals on backdrop click
+    ["flashcardModal", "detailModal"].forEach(id => {
+      document.getElementById(id).addEventListener("click", e => {
+        if (e.target.id === id) {
+          document.getElementById(id).classList.remove("open");
+        }
+      });
+    });
+
+    // Initialize
+    updateChipCounts();
+    buildAlphabetBar();
+    render();
+  </script>
+</body>
+</html>
